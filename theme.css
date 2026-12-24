@@ -76,7 +76,7 @@
 .equation .op { color: var(--ink-dim); font-weight: 400; }
 .term.harness  { border-color: var(--gold);  box-shadow: 0 0 26px -8px var(--gold); color: var(--gold); }
 .term.llm      { border-color: var(--cyan);  box-shadow: 0 0 26px -8px var(--cyan); color: var(--cyan); }
-.term.directive{ border-color: var(--green); box-shadow: 0 0 26px -8px var(--green); color: var(--green); }
+.term.prompt   { border-color: var(--green); box-shadow: 0 0 26px -8px var(--green); color: var(--green); }
 .term.agent    { border-color: var(--ink-dim); color: var(--ink); }
 
 /* generic cards */
