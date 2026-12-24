@@ -8,8 +8,7 @@ By Rockford Lhotka · [blog.lhotka.net](https://blog.lhotka.net)
 
 **▶ Play the deck live: https://marimerllc.github.io/rockbot-presentation/**
 
-(Arrow keys to navigate, `F` for fullscreen, `S` for speaker notes, `Esc` for the
-slide overview. Published via GitHub Pages — every push to `main` rebuilds it.)
+(Arrow keys to navigate, `F` for fullscreen, `Esc` for the slide overview. Published via GitHub Pages — every push to `main` rebuilds it.)
 
 ## Abstract
 
@@ -17,11 +16,11 @@ slide overview. Published via GitHub Pages — every push to `main` rebuilds it.
 > combination of three things: a harness that controls execution, an LLM that
 > reasons and generates, and directives that shape behavior. This talk uses
 > RockBot as a concrete example of that architecture and shows how the pieces fit
-> together in a real system. From there, we'll look at what becomes possible once
-> the core is solid: memory that preserves context, skills that package repeatable
-> behavior, self-learning and skill evolution that improve the system over time,
-> and integration layers like MCP and A2A that let agents reach tools and
-> collaborate with other agents. The point is to move from abstract "agent" talk
+> together in a real system. From there, we'll look at where to
+> draw the line between code and model: what a harness must keep (credentials,
+> approvals, sandboxing, budgets, events) and what a capable model can do for itself
+> with a shell and a folder of files (memory, skills, scripts, delegation), with open
+> protocols like MCP and A2A to reach tools and other agents. The point is to move from abstract "agent" talk
 > to a working model for how agentic systems are actually designed, governed, and
 > extended.
 
@@ -38,9 +37,13 @@ three distinct parts:
 - **LLM** — reasons and generates. A black box.
 - **Directives** — shape behavior: scope, tone, rules.
 
-Pull any one out and you don't have an agent. From there the deck shows how getting
-the core right lets the system extend: memory, skills, self-learning, scheduled tasks,
-"dreams," MCP, A2A, and least-privilege governance.
+Pull any one out and you don't have an agent. From there the deck asks how much
+harness an agent needs. RockBot v2 is the answer it shows: rely on the model for judgment
+(memory, skills, scripts, delegation) and never for safety (credentials, approvals,
+sandboxing, budgets).
+
+The deck describes RockBot v2. The version that described v1 is in this repository's
+history, up to commit `835807d`.
 
 ## Outline
 
@@ -49,19 +52,33 @@ the core right lets the system extend: memory, skills, self-learning, scheduled 
 3. The LLM is a black box
 4. The harness is the loop
 5. Directives shape behavior
-6. Meet RockBot
-7. Tools: how the harness acts
-8. Peers: agents calling agents (A2A)
-9. The harness handles a lot
-10. Memory: three tiers + a graph
-11. Skills: fixed guides & evolving know-how
-12. Tasks on a schedule
-13. LLM routing: tiers & fallback
-14. The orchestrator delegates down (primary · subagents · workers · wisps)
-15. RockBot dreams
-16. Principle of least privilege
-17. Untrusted code runs sandboxed
-18. The working model (recap)
+6. What actually reaches the LLM (the context window)
+7. Meet RockBot
+8. Why we rebuilt it (v1 to v2)
+9. What stays code, what the model does
+10. Kernel, sandbox, bridge (the architecture)
+11. Tools: how the agent acts
+12. Peers: agents calling agents (A2A)
+13. Memory is just files
+14. Skills: know-how that evolves
+15. Work on a schedule
+16. The world calls back (watches, operations, questions)
+17. Models: chosen, not routed
+18. Push work down (background runs, small decisions, scripts)
+19. Principle of least privilege
+20. It asks before it acts (approvals)
+21. Untrusted code runs sandboxed
+22. The working model (recap)
+
+### Where the numbers on slide 8 come from
+
+- **Lines of C#:** physical lines in `*.cs` files. v1 is `src/` at tag `v1-final`; v2 is `src/`,
+  `ui/` and `servers/` on `main` at `7778a012`.
+- **Tools in the prompt:** v1's figure is from RockBot's
+  [design](https://rockbot.dev/design/mini-rockbot.html); v2's is the tool set in `RockBot.Host`
+  and `RockBot.Kernel`.
+- **Input tokens for the same 8 tasks:** stage 5.2 of RockBot's
+  [scorecard](https://rockbot.dev/scorecard.html), v2 on its `strong` model.
 
 ## Viewing the deck
 
