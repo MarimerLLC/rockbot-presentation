@@ -1,4 +1,4 @@
-# Agentic Architecture in Practice — Harness · LLM · Directives
+# Agentic Architecture in Practice — Harness · LLM · Prompts
 
 A [reveal.js](https://revealjs.com/) slide deck presenting a working model for how
 agentic systems are **designed, governed, and extended**, using **RockBot**
@@ -14,7 +14,7 @@ By Rockford Lhotka · [blog.lhotka.net](https://blog.lhotka.net)
 
 > An agent is not just an LLM with tools bolted on. In practice, it's the
 > combination of three things: a harness that controls execution, an LLM that
-> reasons and generates, and directives that shape behavior. This talk uses
+> reasons and generates, and prompts that shape behavior. This talk uses
 > RockBot as a concrete example of that architecture and shows how the pieces fit
 > together in a real system. From there, we'll look at where to
 > draw the line between code and model: what a harness must keep (credentials,
@@ -31,11 +31,11 @@ The demo throughout is **RockBot** — [rockbot.dev](https://rockbot.dev).
 The deck argues that an agent is not "an LLM with tools bolted on." In practice it's
 three distinct parts:
 
-> **Agent = Harness + LLM + Directives**
+> **Agent = Harness + LLM + Prompts**
 
 - **Harness** — the code that controls execution: the loop.
 - **LLM** — reasons and generates. A black box.
-- **Directives** — shape behavior: scope, tone, rules.
+- **Prompts** — shape behavior: scope, tone, rules.
 
 Pull any one out and you don't have an agent. From there the deck asks how much
 harness an agent needs. RockBot v2 is the answer it shows: rely on the model for judgment
@@ -51,7 +51,7 @@ history, up to commit `835807d`.
 2. What *is* an agent? (the equation)
 3. The LLM is a black box
 4. The harness is the loop
-5. Directives shape behavior
+5. Prompts shape behavior
 6. What actually reaches the LLM (the context window)
 7. Meet RockBot
 8. Why we rebuilt it (v1 to v2)

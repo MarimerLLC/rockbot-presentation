@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 A single-file [reveal.js](https://revealjs.com/) slide deck for a conference talk:
 
-> **Agentic Architecture in Practice: Harness, LLM, Directives**
+> **Agentic Architecture in Practice: Harness, LLM, Prompts**
 > by Rockford Lhotka ([blog.lhotka.net](https://blog.lhotka.net))
 
 The whole deck lives in `index.html`. There is no build step for the slides
@@ -18,7 +18,7 @@ PDF.
 
 The thesis the deck must always preserve:
 
-> **Agent = Harness + LLM + Directives** — an agent is *not* "an LLM with tools
+> **Agent = Harness + LLM + Prompts** — an agent is *not* "an LLM with tools
 > bolted on." Pull any one part out and you don't have an agent.
 
 - **Harness** — the code that controls execution: a loop that takes user input,
@@ -26,7 +26,7 @@ The thesis the deck must always preserve:
   loop, and returns the final answer. It also keeps what a model can't be trusted with.
 - **LLM** — a black-box text-generation engine. A microservice that accepts text
   and returns text; it reasons and generates, nothing more.
-- **Directives** — shape behavior: scope, tone, and rules that help the agent
+- **Prompts** — shape behavior: scope, tone, and rules that help the agent
   succeed.
 
 **RockBot v2** ([rockbot.dev](https://rockbot.dev), source at `/s/src/rdl/rockbot`, branch

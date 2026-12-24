@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Reveal.js deck: Agentic Architecture in Practice — Harness, LLM, Directives",
+  "description": "Reveal.js deck: Agentic Architecture in Practice — Harness, LLM, Prompts",
   "scripts": {
     "pdf": "node export-pdf.mjs",
     "postinstall": "playwright install chromium"

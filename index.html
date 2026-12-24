@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agentic Architecture in Practice — Harness · LLM · Directives</title>
-  <meta name="description" content="What an agent really is — harness, LLM and directives — with RockBot v2 as the working example: a small kernel, a bridge that holds every credential, and a sandboxed shell.">
+  <title>Agentic Architecture in Practice — Harness · LLM · Prompts</title>
+  <meta name="description" content="What an agent really is — harness, LLM and prompts — with RockBot v2 as the working example: a small kernel, a bridge that holds every credential, and a sandboxed shell.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Agentic Architecture in Practice — Harness · LLM · Directives">
+  <meta property="og:title" content="Agentic Architecture in Practice — Harness · LLM · Prompts">
   <meta property="og:description" content="A working model for how agentic systems are designed, governed, and extended, with RockBot v2 as the example.">
   <meta property="og:url" content="https://marimerllc.github.io/rockbot-presentation/">
   <meta property="og:image" content="https://marimerllc.github.io/rockbot-presentation/assets/rockbot.png">
@@ -26,7 +26,7 @@
   <img src="assets/rockbot.png" alt="RockBot logo" class="logo" style="width:190px; filter: drop-shadow(0 0 40px rgba(46,196,255,.35));">
   <h1 style="margin:.2em 0 0;">Agentic Architecture<br>in Practice</h1>
   <p style="font-size:1.1em; color:var(--gold); font-weight:600; letter-spacing:.04em; margin:.3em 0;">
-    Harness · LLM · Directives</p>
+    Harness · LLM · Prompts</p>
   <p class="lead" style="margin-top:1.2em;">A working model for how agentic systems are<br>designed, governed, and extended — with <strong>RockBot</strong> as the example.</p>
   <p class="note" style="margin-top:1.6em;">Rockford Lhotka &nbsp;·&nbsp; rockbot.dev &nbsp;·&nbsp; blog.lhotka.net</p>
 </section>
@@ -44,7 +44,7 @@
     <span class="op fragment" data-fragment-index="1">+</span>
     <span class="term llm fragment" data-fragment-index="2">LLM</span>
     <span class="op fragment" data-fragment-index="2">+</span>
-    <span class="term directive fragment" data-fragment-index="3">Directives</span>
+    <span class="term prompt fragment" data-fragment-index="3">Prompts</span>
   </div>
 
   <div class="cards" style="margin-top:1.4em;">
@@ -52,7 +52,7 @@
       <div class="card-b">The code that controls execution — the loop.</div></div>
     <div class="card cyan fragment" data-fragment-index="2"><div class="card-h">LLM</div>
       <div class="card-b">Reasons and generates. A black box.</div></div>
-    <div class="card green fragment" data-fragment-index="3"><div class="card-h">Directives</div>
+    <div class="card green fragment" data-fragment-index="3"><div class="card-h">Prompts</div>
       <div class="card-b">Shape behavior — scope, tone, rules.</div></div>
   </div>
   <p class="note fragment" data-fragment-index="4" style="margin-top:1em;">Pull any one out and you don't have an agent.</p>
@@ -113,7 +113,7 @@
     <g class="fragment fade-in" data-fragment-index="2">
       <rect x="210" y="40" width="160" height="64" rx="12" fill="#122236" stroke="#f4a13c"/>
       <text x="290" y="66" text-anchor="middle" font-size="17" class="lbl-gold">Build prompt</text>
-      <text x="290" y="90" text-anchor="middle" font-size="14" class="lbl-dim">directives + history</text>
+      <text x="290" y="90" text-anchor="middle" font-size="14" class="lbl-dim">prompt files + history</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="3">
       <rect x="410" y="40" width="150" height="64" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
@@ -151,11 +151,11 @@
   <p class="note fragment" data-fragment-index="5">The <em style="color:var(--green)">inner loop</em> — call a tool, feed the result back, call the LLM again — is what makes an agent feel agentic.</p>
 </section>
 
-<!-- ════════════════ 5 · DIRECTIVES ════════════════ -->
+<!-- ════════════════ 5 · PROMPTS ════════════════ -->
 <section>
-  <p class="kicker">Part 3 of 3 — directives</p>
-  <h2>Directives <em>shape behavior</em></h2>
-  <p class="lead" style="margin:.2em 0 .9em;">Scope · tone · rules-for-success. In RockBot, literally markdown files, composed into the system prompt.</p>
+  <p class="kicker">Part 3 of 3 — prompts</p>
+  <h2>Prompts <em>shape behavior</em></h2>
+  <p class="lead" style="margin:.2em 0 .9em;">Scope · tone · rules-for-success. In RockBot, they're literally markdown files.</p>
 
   <div class="cards">
     <div class="card fragment fade-in-then-semi-out"><div class="card-h">📜 Base prompt</div>
@@ -569,7 +569,7 @@
       <text x="845" y="171" text-anchor="middle" font-size="14" class="lbl-dim">if it's worth a push</text>
     </g>
   </svg>
-  <p class="note fragment" data-fragment-index="3">Same harness, same LLM — a <em>different directive</em> turns it into a different worker.</p>
+  <p class="note fragment" data-fragment-index="3">Same harness, same LLM — a <em>different prompt</em> turns it into a different worker.</p>
 </section>
 
 <!-- ════════════════ 16 · CALLBACKS ════════════════ -->
@@ -804,7 +804,7 @@
     <span class="op">+</span>
     <span class="term llm">LLM</span>
     <span class="op">+</span>
-    <span class="term directive">Directives</span>
+    <span class="term prompt">Prompts</span>
   </div>
 
   <div class="cards" style="max-width:1000px; margin:0 auto;">
