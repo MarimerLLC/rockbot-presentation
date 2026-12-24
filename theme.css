@@ -105,6 +105,7 @@
 .pill.cyan { color:var(--cyan); border-color:var(--cyan); }
 
 .lead { color: var(--ink-dim); font-size: 0.9em; line-height: 1.5; }
+.lead, .note { text-wrap: balance; }
 .big  { font-size: 1.4em; font-weight: 700; }
 .dim  { color: var(--ink-dim); }
 .note { font-size: 0.6em; color: var(--steel); }
@@ -120,7 +121,8 @@
 .brandmark img { width: 26px; height: 26px; }
 
 /* SVG diagram defaults */
-.reveal svg text { font-family: "Inter","Segoe UI",sans-serif; fill: var(--ink); }
+.reveal svg text { font-family: "Inter","Segoe UI",sans-serif; }
+.reveal svg text:where(:not([fill])) { fill: var(--ink); }
 .reveal svg .lbl-dim { fill: var(--ink-dim); }
 .reveal svg .lbl-gold { fill: var(--gold); }
 .reveal svg .lbl-cyan { fill: var(--cyan); }
@@ -158,3 +160,27 @@ ul.clean li::before { content: "▹"; color: var(--gold); position: absolute; le
   letter-spacing: 0.04em; font-weight: 600; text-transform: uppercase;
   padding: 0.12em 0; margin: 1px 0;
 }
+
+
+/* ── v1 → v2 comparison (why we rebuilt it) ──────────────────── */
+.versus {
+  display: grid; grid-template-columns: 1.2fr 1.2fr 1.1fr; gap: 9px 14px;
+  width: 92%; max-width: 1060px; margin: 0 auto; text-align: left; align-items: stretch;
+}
+.versus .vs-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.versus .vs-row > div, .versus .vs-head { padding: 0.45em 0.7em; font-size: 0.72em; line-height: 1.3; display: flex; align-items: center; }
+.versus .vs-head { font-weight: 700; padding-bottom: 0; }
+.versus .vs-label { color: var(--ink-dim); }
+.versus .vs-old { color: var(--steel); background: var(--bg-2); border: 1px solid var(--line); border-radius: 11px; }
+.versus .vs-new { color: var(--ink); background: var(--panel); border: 1px solid var(--gold); border-radius: 11px; }
+.versus .vs-num { color: var(--gold); font-weight: 700; }
+
+/* ── workspace file tree (memory slide) ──────────────────────── */
+.filetree {
+  font-family: "JetBrains Mono", monospace; font-size: 0.62em; line-height: 1.55;
+  white-space: pre-line; text-align: left; color: var(--ink-dim);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px;
+  padding: 0.9em 1.4em; min-width: 320px;
+}
+.filetree .ft-dir { color: var(--cyan); }
+.filetree .ft-hot { color: var(--gold); font-weight: 600; }

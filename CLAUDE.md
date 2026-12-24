@@ -23,34 +23,38 @@ The thesis the deck must always preserve:
 
 - **Harness** — the code that controls execution: a loop that takes user input,
   builds a prompt, calls the LLM, processes the result, runs an inner tool-call
-  loop, and returns the final answer. Most of the interesting work lives here.
+  loop, and returns the final answer. It also keeps what a model can't be trusted with.
 - **LLM** — a black-box text-generation engine. A microservice that accepts text
   and returns text; it reasons and generates, nothing more.
 - **Directives** — shape behavior: scope, tone, and rules that help the agent
   succeed.
 
-**RockBot** ([rockbot.dev](https://rockbot.dev), source at `/s/src/rdl/rockbot`)
-is the concrete running example. Once the core is solid, the deck shows what
-becomes possible:
+**RockBot v2** ([rockbot.dev](https://rockbot.dev), source at `/s/src/rdl/rockbot`, branch
+`main`) is the concrete running example. v1 (branch `rockbot-v1`) appears only on the "why we
+rebuilt it" slide. The deck's second argument is v2's: **rely on the model for judgment, never
+for safety.**
 
-- **Tools** the harness calls — MCP, CLI, API. RockBot uses MCP extensively.
+- **Kernel, sandbox, bridge** — a small agent loop, a container for the model's shell and files,
+  and a bridge that holds every credential.
+- **Tools** — a few general ones: shell and files, plus MCP search and call through the bridge.
 - **Peers** — other agents called (or calling RockBot) via the A2A protocol.
-- **Memory** — RockBot has four tiers: conversational, working, long-term, and a
-  shared temporary scratch space.
-- **Skills** — two kinds: fixed subsystem guides, and mutable skills RockBot
-  creates and evolves over time (self-learning).
-- **Scheduled tasks** — cron-driven, each with its own directive.
-- **Dreams** — a background process that reorganizes memories, optimizes skills,
-  optimizes LLM routing, and more.
-- **Least privilege / least knowledge** — the core agent holds no keys or
-  passwords.
-- **Sandboxing** — RockBot runs Python in an ephemeral low-privilege container to
-  minimize harm; it can also do web search and page retrieval.
+- **Memory** — markdown files in the workspace, with an index in every prompt.
+- **Skills and scripts** — files the model writes, follows and improves (self-learning).
+- **Schedules and events** — each schedule has its own prompt; watches, operations and questions
+  come back in as events.
+- **Models** — picked by name, with ordered fallbacks. There is no automatic routing.
+- **Least privilege** — the agent holds no keys, not even for its own LLM.
+- **Approvals** — a call that changes something waits for the user or one of the user's rules.
+- **Sandboxing** — model-written code runs in a container with no keys and no internet.
 
-The narrative arc is: *what is an agent → the three parts in depth → RockBot as
-proof → what the solid core makes possible → governance (least privilege,
-sandboxing) → recap of the working model.* See `README.md` for the slide-by-slide
-outline.
+v2 has no dream service, knowledge graph, model tiers, workers or wisps: don't bring them back
+to the deck. Check facts against RockBot's docs *and* code, and don't put model version names,
+host names or personal data on slides.
+
+The narrative arc is: *what is an agent → the three parts in depth → RockBot, and why it was
+rebuilt → where the line between code and model falls → both sides of it → governance (least
+privilege, approvals, sandboxing) → recap of the working model.* See `README.md` for the
+slide-by-slide outline.
 
 ## Design constraints (from the deck's author)
 
@@ -71,6 +75,8 @@ outline.
   reveal.js `class="fragment"` with `data-fragment-index`.
 - Reveal config lives in the inline `<script>` at the bottom of `index.html`
   (1280×720, fade transitions, `slideNumber: 'c/t'`).
+- Size diagrams in `px`, not `vh`: reveal.js scales the 1280×720 slide, so `vh` shrinks
+  them on a phone in landscape.
 - Preview by opening `index.html` in a browser, or `npx serve .` if local asset
   loading is blocked.
 
@@ -91,4 +97,5 @@ the `index.html` change so the two stay in sync.
 
 - `node_modules/` is git-ignored; everything else (including the rendered PDF) is
   committed.
-- This repo lives at `MarimerLLC/rockbot-presentation` (private).
+- This repo lives at `MarimerLLC/rockbot-presentation` (public). GitHub Pages publishes
+  the root of `main`, so a merge to `main` publishes the deck.

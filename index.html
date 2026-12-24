@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agentic Architecture in Practice — Harness · LLM · Directives</title>
+  <meta name="description" content="What an agent really is — harness, LLM and directives — with RockBot v2 as the working example: a small kernel, a bridge that holds every credential, and a sandboxed shell.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agentic Architecture in Practice — Harness · LLM · Directives">
+  <meta property="og:description" content="A working model for how agentic systems are designed, governed, and extended, with RockBot v2 as the example.">
+  <meta property="og:url" content="https://marimerllc.github.io/rockbot-presentation/">
+  <meta property="og:image" content="https://marimerllc.github.io/rockbot-presentation/assets/rockbot.png">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme">
@@ -17,7 +23,7 @@
 
 <!-- ════════════════ 1 · TITLE ════════════════ -->
 <section data-background-gradient="radial-gradient(ellipse at 50% 30%, #16304d 0%, #0a1422 70%)">
-  <img src="assets/rockbot.png" class="logo" style="width:190px; filter: drop-shadow(0 0 40px rgba(46,196,255,.35));">
+  <img src="assets/rockbot.png" alt="RockBot logo" class="logo" style="width:190px; filter: drop-shadow(0 0 40px rgba(46,196,255,.35));">
   <h1 style="margin:.2em 0 0;">Agentic Architecture<br>in Practice</h1>
   <p style="font-size:1.1em; color:var(--gold); font-weight:600; letter-spacing:.04em; margin:.3em 0;">
     Harness · LLM · Directives</p>
@@ -58,21 +64,21 @@
   <h2>The LLM is a <em>black box</em></h2>
   <p class="lead" style="margin:.3em 0 .8em;">It's a microservice: <strong>text in → text out.</strong> Nothing more.</p>
 
-  <svg viewBox="0 0 900 300" style="width:78%; max-height:42vh;">
+  <svg viewBox="0 0 900 300" style="width:78%; max-height:302px;">
     <!-- input -->
     <rect x="20" y="120" width="170" height="60" rx="10" fill="#122236" stroke="#24405e"/>
-    <text x="105" y="156" text-anchor="middle" font-size="20" class="lbl-cyan">prompt (text)</text>
+    <text x="105" y="156" text-anchor="middle" font-size="18" class="lbl-cyan">prompt (text)</text>
     <!-- arrow in -->
     <line x1="195" y1="150" x2="320" y2="150" stroke="#2ec4ff" stroke-width="3" marker-end="url(#ar)"/>
     <!-- the box -->
     <rect x="325" y="70" width="250" height="160" rx="18" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2.5" style="filter:drop-shadow(0 0 24px rgba(46,196,255,.25))"/>
     <text x="450" y="140" text-anchor="middle" font-size="30" font-weight="700" fill="#2ec4ff">LLM</text>
-    <text x="450" y="172" text-anchor="middle" font-size="16" class="lbl-dim">stateless · no memory · no tools</text>
+    <text x="450" y="172" text-anchor="middle" font-size="15" class="lbl-dim">stateless · no memory · no tools</text>
     <!-- arrow out -->
     <line x1="580" y1="150" x2="705" y2="150" stroke="#f4a13c" stroke-width="3" marker-end="url(#arg)"/>
     <!-- output -->
     <rect x="710" y="120" width="170" height="60" rx="10" fill="#122236" stroke="#24405e"/>
-    <text x="795" y="156" text-anchor="middle" font-size="20" class="lbl-gold">completion (text)</text>
+    <text x="795" y="156" text-anchor="middle" font-size="18" class="lbl-gold">completion (text)</text>
     <defs>
       <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2ec4ff"/></marker>
       <marker id="arg" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f4a13c"/></marker>
@@ -91,9 +97,9 @@
 <section>
   <p class="kicker">Part 2 of 3 — the harness</p>
   <h2>The harness is <em>the loop</em></h2>
-  <p class="lead" style="margin:.2em 0 .6em;">This is where the real engineering lives.</p>
+  <p class="lead" style="margin:.2em 0 .6em;">Code that calls the model, runs what it asks for, and repeats — under limits it can't talk its way past.</p>
 
-  <svg viewBox="0 0 960 380" style="width:92%; max-height:52vh;">
+  <svg viewBox="0 0 960 380" style="width:92%; max-height:374px;">
     <defs>
       <marker id="f" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker>
       <marker id="fg" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f4a13c"/></marker>
@@ -101,13 +107,13 @@
     <!-- nodes -->
     <g class="fragment fade-in" data-fragment-index="1">
       <rect x="20" y="40" width="150" height="64" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="95" y="70" text-anchor="middle" font-size="17">User input</text>
-      <text x="95" y="92" text-anchor="middle" font-size="13" class="lbl-dim">a request</text>
+      <text x="95" y="66" text-anchor="middle" font-size="17">Input</text>
+      <text x="95" y="90" text-anchor="middle" font-size="14" class="lbl-dim">user, or an event</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="2">
       <rect x="210" y="40" width="160" height="64" rx="12" fill="#122236" stroke="#f4a13c"/>
-      <text x="290" y="64" text-anchor="middle" font-size="16" class="lbl-gold">Build prompt</text>
-      <text x="290" y="86" text-anchor="middle" font-size="12" class="lbl-dim">+ directives, memory, tools</text>
+      <text x="290" y="66" text-anchor="middle" font-size="17" class="lbl-gold">Build prompt</text>
+      <text x="290" y="90" text-anchor="middle" font-size="14" class="lbl-dim">directives + history</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="3">
       <rect x="410" y="40" width="150" height="64" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
@@ -115,8 +121,8 @@
     </g>
     <g class="fragment fade-in" data-fragment-index="4">
       <rect x="600" y="40" width="170" height="64" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="685" y="64" text-anchor="middle" font-size="16">Parse result</text>
-      <text x="685" y="86" text-anchor="middle" font-size="12" class="lbl-dim">text? or tool call?</text>
+      <text x="685" y="66" text-anchor="middle" font-size="17">Read result</text>
+      <text x="685" y="90" text-anchor="middle" font-size="14" class="lbl-dim">text? or tool call?</text>
     </g>
     <!-- top arrows -->
     <g class="fragment fade-in" data-fragment-index="2"><line x1="170" y1="72" x2="206" y2="72" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#f)"/></g>
@@ -126,22 +132,20 @@
     <!-- inner tool loop -->
     <g class="fragment fade-in" data-fragment-index="5">
       <rect x="430" y="200" width="200" height="70" rx="12" fill="#152a16" stroke="#4fd18b"/>
-      <text x="530" y="230" text-anchor="middle" font-size="16" fill="#4fd18b">Run tool</text>
-      <text x="530" y="252" text-anchor="middle" font-size="12" class="lbl-dim">feed result back in</text>
-      <!-- down from parse to tool -->
-      <path d="M685,104 L685,235 L632,235" fill="none" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#f)"/>
-      <text x="700" y="160" font-size="13" fill="#4fd18b">tool call</text>
-      <!-- back up from tool to call LLM -->
-      <path d="M460,200 L460,120 L485,120 L485,106" fill="none" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#f)"/>
-      <text x="372" y="150" font-size="13" fill="#4fd18b">loop</text>
+      <text x="530" y="230" text-anchor="middle" font-size="17" fill="#4fd18b">Run tool</text>
+      <text x="530" y="253" text-anchor="middle" font-size="14" class="lbl-dim">feed result back in</text>
+      <path d="M685,104 L685,235 L636,235" fill="none" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#f)"/>
+      <text x="675" y="160" text-anchor="end" font-size="14" fill="#4fd18b">tool call</text>
+      <path d="M485,200 L485,110" fill="none" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#f)"/>
+      <text x="440" y="158" font-size="14" fill="#4fd18b">loop</text>
     </g>
 
     <!-- final answer -->
     <g class="fragment fade-in" data-fragment-index="6">
-      <path d="M685,104 L685,330 L210,330" fill="none" stroke="#f4a13c" stroke-width="2.5" marker-end="url(#fg)"/>
-      <text x="720" y="320" font-size="13" class="lbl-gold">final text</text>
+      <path d="M740,104 L740,330 L206,330" fill="none" stroke="#f4a13c" stroke-width="2.5" marker-end="url(#fg)"/>
+      <text x="752" y="320" font-size="14" class="lbl-gold">final text</text>
       <rect x="40" y="300" width="160" height="60" rx="12" fill="#122236" stroke="#f4a13c"/>
-      <text x="120" y="335" text-anchor="middle" font-size="16" class="lbl-gold">Show user</text>
+      <text x="120" y="335" text-anchor="middle" font-size="17" class="lbl-gold">Answer</text>
     </g>
   </svg>
   <p class="note fragment" data-fragment-index="5">The <em style="color:var(--green)">inner loop</em> — call a tool, feed the result back, call the LLM again — is what makes an agent feel agentic.</p>
@@ -154,22 +158,24 @@
   <p class="lead" style="margin:.2em 0 .9em;">Scope · tone · rules-for-success. In RockBot, literally markdown files, composed into the system prompt.</p>
 
   <div class="cards">
-    <div class="card fragment fade-in-then-semi-out"><div class="card-h">📜 soul.md</div>
-      <div class="card-b"><strong style="color:var(--gold)">Scope &amp; identity.</strong><br>Who the agent is, what it's for.</div></div>
-    <div class="card green fragment fade-in-then-semi-out"><div class="card-h">⚖️ directives.md</div>
-      <div class="card-b"><strong style="color:var(--green)">Rules.</strong><br>Constraints that keep it safe and on-task.</div></div>
-    <div class="card cyan fragment fade-in-then-semi-out"><div class="card-h">🎨 style.md</div>
-      <div class="card-b"><strong style="color:var(--cyan)">Tone.</strong><br>How it communicates.</div></div>
+    <div class="card fragment fade-in-then-semi-out"><div class="card-h">📜 Base prompt</div>
+      <div class="card-b"><strong style="color:var(--gold)">Who it is, how it works.</strong><br>Short, and shipped with the kernel. The model can't change it.</div></div>
+    <div class="card green fragment fade-in-then-semi-out"><div class="card-h">📝 AGENTS.md</div>
+      <div class="card-b"><strong style="color:var(--green)">Standing instructions.</strong><br>Your preferences and its own working rules. The agent keeps this file up to date.</div></div>
+    <div class="card cyan fragment fade-in-then-semi-out"><div class="card-h">🧰 SKILL.md</div>
+      <div class="card-b"><strong style="color:var(--cyan)">How to do one kind of task.</strong><br>Listed in the prompt, read when it fits the job.</div></div>
   </div>
 
   <div class="fragment" style="margin-top:1.3em;">
-    <p class="lead">Layered &amp; composable — base persona, then per-task, then per-skill:</p>
+    <p class="lead">Layered &amp; composable:</p>
     <p style="margin-top:.4em;">
-      <span class="pill gold">soul + directives + style</span>
+      <span class="pill gold">base prompt</span>
       <span class="op" style="color:var(--ink-dim)">+</span>
-      <span class="pill cyan">task directive</span>
+      <span class="pill cyan">AGENTS.md</span>
       <span class="op" style="color:var(--ink-dim)">+</span>
-      <span class="pill">skill</span>
+      <span class="pill">memory index</span>
+      <span class="op" style="color:var(--ink-dim)">+</span>
+      <span class="pill">skills index</span>
       <span class="op" style="color:var(--ink-dim)">→</span>
       <span class="pill" style="color:var(--green);border-color:var(--green)">system prompt</span>
     </p>
@@ -177,498 +183,618 @@
   <p class="note fragment" style="margin-top:1em;">Change behavior without changing code.</p>
 </section>
 
-<!-- ════════════════ 5B · THE CONTEXT WINDOW ════════════════ -->
+<!-- ════════════════ 6 · THE CONTEXT WINDOW ════════════════ -->
 <section>
   <p class="kicker">Composition — the assembled prompt</p>
   <h2>What actually <em>reaches</em> the LLM</h2>
-  <p class="lead" style="margin:.12em 0 .42em;">One ordered window, assembled each turn — and sequenced to protect the prompt cache:</p>
+  <p class="lead" style="margin:.12em 0 .5em;">Small and stable, so the provider can cache nearly all of it from one call to the next:</p>
 
-  <div class="ctx-edge">▲ top · earliest tokens · the stable, cached prefix</div>
+  <div class="ctx-edge">▲ top · earliest tokens · the stable prefix</div>
   <div class="ctxwin">
-    <div class="ctxlayer fragment fade-in" data-fragment-index="1" style="border-left-color:var(--gold)">
+    <div class="ctxlayer fragment fade-in" data-fragment-index="1" style="border-left-color:var(--steel)">
+      <div class="ctx-main"><span class="ctx-title">Tool definitions</span>
+        <span class="ctx-sub">15 built-in tools; MCP tools are searched for, not listed</span></div>
+      <span class="ctx-role" style="color:var(--green)">cached ✓</span>
+    </div>
+    <div class="ctxlayer fragment fade-in" data-fragment-index="2" style="border-left-color:var(--gold)">
       <div class="ctx-main"><span class="ctx-title" style="color:var(--gold)">System prompt</span>
-        <span class="ctx-sub">soul · safety · directives · memory rules · style · active rules · guardrails</span></div>
+        <span class="ctx-sub">base prompt · AGENTS.md · memory index · skills index · today's date</span></div>
       <span class="ctx-role" style="color:var(--green)">cached ✓</span>
     </div>
-    <div class="ctxlayer fragment fade-in" data-fragment-index="2" style="border-left-color:var(--cyan)">
+    <div class="ctxlayer fragment fade-in" data-fragment-index="3" style="border-left-color:var(--cyan)">
       <div class="ctx-main"><span class="ctx-title" style="color:var(--cyan)">Conversation history</span>
-        <span class="ctx-sub">previous turns — stable prefix, reused unchanged</span></div>
+        <span class="ctx-sub">each message stamped once with its time; old ones compacted into a summary</span></div>
       <span class="ctx-role" style="color:var(--green)">cached ✓</span>
     </div>
+    <div class="ctxlayer fragment fade-in" data-fragment-index="4" style="border-left-color:var(--cyan); background:#0f2233">
+      <div class="ctx-main"><span class="ctx-title" style="color:var(--cyan)">What's new</span>
+        <span class="ctx-sub">your message, an event, or the last tool result</span></div>
+      <span class="ctx-role" style="color:var(--gold)">this call</span>
+    </div>
 
-    <div class="ctx-divider fragment fade-in" data-fragment-index="3">— prompt-cache boundary · everything below is rebuilt every turn —</div>
+    <div class="ctx-divider fragment fade-in" data-fragment-index="5" style="margin-top:.5em;">— not in the prompt until the model asks for it —</div>
 
-    <div class="ctxlayer fragment fade-in" data-fragment-index="4" style="border-left-color:var(--steel)">
-      <div class="ctx-main"><span class="ctx-title">Date &amp; time</span>
-        <span class="ctx-sub">minute-rounded, placed <em>here</em> so a fresh timestamp can't bust the cache</span></div>
-      <span class="ctx-role" style="color:var(--gold)">per-turn</span>
-    </div>
-    <div class="ctxlayer fragment fade-in" data-fragment-index="5" style="border-left-color:var(--cyan); background:#0f2233">
-      <div class="ctx-main"><span class="ctx-title" style="color:var(--cyan)">Current user message</span>
-        <span class="ctx-sub">the new turn — what the model is answering</span></div>
-      <span class="ctx-role" style="color:var(--cyan)">user</span>
-    </div>
-    <div class="ctxlayer fragment fade-in" data-fragment-index="6" style="border-left-color:var(--green)">
-      <div class="ctx-main"><span class="ctx-title" style="color:var(--green)">Recalled memory</span>
-        <span class="ctx-sub">long-term (BM25) · episodic · identity · knowledge graph</span></div>
-      <span class="ctx-role" style="color:var(--gold)">per-turn · delta</span>
-    </div>
-    <div class="ctxlayer fragment fade-in" data-fragment-index="7" style="border-left-color:var(--gold)">
-      <div class="ctx-main"><span class="ctx-title" style="color:var(--gold)">Skills · services · working memory</span>
-        <span class="ctx-sub">matched skills · A2A + MCP hints · scratch · patrol · subagent research</span></div>
-      <span class="ctx-role" style="color:var(--gold)">per-turn</span>
+    <div class="ctxlayer fragment fade-in" data-fragment-index="5" style="border-left-color:var(--green); border-style:dashed; border-left-style:solid;">
+      <div class="ctx-main"><span class="ctx-title" style="color:var(--green)">Files in the workspace</span>
+        <span class="ctx-sub">memories · skill steps · long results · the full history</span></div>
+      <span class="ctx-role" style="color:var(--green)">read on demand</span>
     </div>
   </div>
-  <div class="ctx-edge bottom">▼ newest tokens · the LLM generates from here</div>
 
-  <p class="note fragment" data-fragment-index="8" style="margin-top:.4em;">
-    <strong>Date/time sits below the cache boundary on purpose</strong> — minute-rounded and after the stable prefix, so a per-turn timestamp doesn't bust the provider's prompt cache. Tool definitions (MCP · CLI · API) ride alongside in the request's tool list, not the messages.</p>
+  <p class="note fragment" data-fragment-index="5" style="margin-top:.9em;">
+    The harness doesn't guess which memories matter. It shows the model an <strong>index</strong>, and the model opens the files it needs.</p>
 </section>
 
-<!-- ════════════════ 6 · MEET ROCKBOT ════════════════ -->
+<!-- ════════════════ 7 · MEET ROCKBOT ════════════════ -->
 <section data-background-gradient="radial-gradient(ellipse at 70% 50%, #16304d 0%, #0a1422 70%)">
   <div style="display:flex; align-items:center; gap:1.4em;">
-    <img src="assets/rockbot.png" class="logo" style="width:230px; filter: drop-shadow(0 0 36px rgba(244,161,60,.3));">
+    <img src="assets/rockbot.png" alt="RockBot logo" class="logo" style="width:230px; filter: drop-shadow(0 0 36px rgba(244,161,60,.3));">
     <div style="text-align:left;">
       <p class="kicker">The concrete example</p>
       <h2 style="margin:.1em 0;">Meet RockBot</h2>
-      <p class="lead" style="margin:.5em 0 .8em;">An <strong>event-driven, process-isolated</strong> autonomous agent framework for .NET.</p>
-      <p class="big" style="color:var(--cyan); line-height:1.2;">"Nothing trusts<br>the LLM."</p>
+      <p class="lead" style="margin:.5em 0 .8em;">An <strong>autonomous, cloud-native personal agent.</strong> It chats, works with your mail, calendar and files, runs on a schedule, and asks before it does anything that matters.</p>
+      <p class="big" style="color:var(--cyan); line-height:1.2;">"Nothing trusts<br>the model."</p>
       <div style="margin-top:1em;">
-        <span class="pill">message bus (RabbitMQ)</span>
-        <span class="pill">isolated processes</span>
-        <span class="pill">least privilege</span>
+        <span class="pill">small kernel</span>
+        <span class="pill">credential-holding bridge</span>
+        <span class="pill">sandboxed shell</span>
         <span class="pill">MIT · open source</span>
       </div>
     </div>
   </div>
-  <p class="note fragment" style="margin-top:1.4em;">Everything that follows is a real subsystem in this codebase.</p>
+  <p class="note fragment" style="margin-top:1.4em;">This is version 2. The first one looked very different. &nbsp;→</p>
 </section>
 
-<!-- ════════════════ 7 · TOOLS / MCP ════════════════ -->
+<!-- ════════════════ 8 · WHY WE REBUILT IT ════════════════ -->
+<section>
+  <p class="kicker">Lessons from version 1</p>
+  <h2>Why we <em>rebuilt</em> it</h2>
+  <p class="lead" style="margin:.2em 0 .8em;">Much of v1's harness existed to help the model along. Models got better. So: how little harness does an agent need?</p>
+
+  <div class="versus">
+    <div class="vs-head"></div><div class="vs-head dim">v1</div><div class="vs-head" style="color:var(--gold)">v2</div>
+
+    <div class="vs-row fragment fade-in" data-fragment-index="1">
+      <div class="vs-label">Shape</div>
+      <div class="vs-old">message-bus framework</div>
+      <div class="vs-new">kernel + bridge + sandbox</div>
+    </div>
+    <div class="vs-row fragment fade-in" data-fragment-index="2">
+      <div class="vs-label">Who does the thinking</div>
+      <div class="vs-old">the harness: routing, nudges</div>
+      <div class="vs-new">the model: a shell and files</div>
+    </div>
+    <div class="vs-row fragment fade-in" data-fragment-index="3">
+      <div class="vs-label">C# code</div>
+      <div class="vs-old">~169,000 lines</div>
+      <div class="vs-new vs-num">~24,000 lines</div>
+    </div>
+    <div class="vs-row fragment fade-in" data-fragment-index="4">
+      <div class="vs-label">Tools in the prompt</div>
+      <div class="vs-old">59</div>
+      <div class="vs-new vs-num">15</div>
+    </div>
+    <div class="vs-row fragment fade-in" data-fragment-index="5">
+      <div class="vs-label">Same 8 tasks, same facts</div>
+      <div class="vs-old">3.4 M input tokens</div>
+      <div class="vs-new vs-num">0.24 M input tokens</div>
+    </div>
+  </div>
+
+  <p class="note fragment" data-fragment-index="6" style="margin-top:1.1em;">The rule now: <strong>scaffolding is added on evidence</strong> — only when a real scenario fails without it.</p>
+</section>
+
+<!-- ════════════════ 9 · WHERE THE LINE FALLS (pivot) ════════════════ -->
+<section>
+  <p class="kicker">The pivot</p>
+  <h2>What stays <em>code</em>, what the <em style="color:var(--green)">model</em> does</h2>
+  <p class="lead" style="margin:.2em 0 .7em;">Rely on the model for judgment. Never rely on it for safety.</p>
+
+  <svg viewBox="0 0 960 360" style="width:90%; max-height:374px;">
+    <!-- code side -->
+    <rect x="20" y="10" width="440" height="340" rx="18" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <text x="240" y="48" text-anchor="middle" font-size="22" font-weight="700" class="lbl-gold">The harness (code)</text>
+    <text x="240" y="74" text-anchor="middle" font-size="15" class="lbl-dim">safe · awake · durable</text>
+    <!-- model side -->
+    <rect x="500" y="10" width="440" height="340" rx="18" fill="#0f2019" stroke="#4fd18b" stroke-width="2.5"/>
+    <text x="720" y="48" text-anchor="middle" font-size="22" font-weight="700" fill="#4fd18b">The model (files + shell)</text>
+    <text x="720" y="74" text-anchor="middle" font-size="15" class="lbl-dim">judgment · know-how</text>
+
+    <g class="fragment fade-in" data-fragment-index="1">
+      <g fill="#122236" stroke="#24405e">
+        <rect x="44" y="96" width="192" height="50" rx="10"/><rect x="244" y="96" width="192" height="50" rx="10"/>
+        <rect x="44" y="156" width="192" height="50" rx="10"/><rect x="244" y="156" width="192" height="50" rx="10"/>
+        <rect x="44" y="216" width="192" height="50" rx="10"/><rect x="244" y="216" width="192" height="50" rx="10"/>
+        <rect x="44" y="276" width="192" height="50" rx="10"/><rect x="244" y="276" width="192" height="50" rx="10"/>
+      </g>
+      <g font-size="17" text-anchor="middle">
+        <text x="140" y="127">Credentials</text><text x="340" y="127">Approval gate</text>
+        <text x="140" y="187">Sandbox</text><text x="340" y="187">Budgets</text>
+        <text x="140" y="247">Event inbox</text><text x="340" y="247">Schedules</text>
+        <text x="140" y="307">Operations ledger</text><text x="340" y="307">Session order</text>
+      </g>
+    </g>
+    <g class="fragment fade-in" data-fragment-index="2">
+      <g fill="#122236" stroke="#24405e">
+        <rect x="524" y="96" width="192" height="50" rx="10"/><rect x="724" y="96" width="192" height="50" rx="10"/>
+        <rect x="524" y="156" width="192" height="50" rx="10"/><rect x="724" y="156" width="192" height="50" rx="10"/>
+        <rect x="524" y="216" width="192" height="50" rx="10"/><rect x="724" y="216" width="192" height="50" rx="10"/>
+        <rect x="524" y="276" width="192" height="50" rx="10"/><rect x="724" y="276" width="192" height="50" rx="10"/>
+      </g>
+      <g font-size="17" text-anchor="middle">
+        <text x="620" y="127">What to remember</text><text x="820" y="127">What to recall</text>
+        <text x="620" y="187">Writing skills</text><text x="820" y="187">Writing scripts</text>
+        <text x="620" y="247">Finding tools</text><text x="820" y="247">Fixing bad calls</text>
+        <text x="620" y="307">When to delegate</text><text x="820" y="307">Planning the work</text>
+      </g>
+    </g>
+  </svg>
+  <p class="note fragment" data-fragment-index="2">The rest of the talk walks both sides of this line.</p>
+</section>
+
+<!-- ════════════════ 10 · ARCHITECTURE ════════════════ -->
+<section>
+  <p class="kicker">The harness, in three containers</p>
+  <h2>Kernel, sandbox, <em>bridge</em></h2>
+
+  <svg viewBox="0 0 980 450" style="width:92%; max-height:461px; margin-top:.5em;">
+    <defs>
+      <marker id="k" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker>
+      <marker id="kg" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4fd18b"/></marker>
+    </defs>
+    <!-- inputs -->
+    <g class="fragment fade-in" data-fragment-index="1">
+      <rect x="40" y="10" width="330" height="58" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="205" y="35" text-anchor="middle" font-size="17">You</text>
+      <text x="205" y="56" text-anchor="middle" font-size="14" class="lbl-dim">Blazor web UI · CLI · any AG-UI client</text>
+      <rect x="400" y="10" width="210" height="58" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="505" y="45" text-anchor="middle" font-size="17">Schedules</text>
+      <line x1="205" y1="68" x2="205" y2="106" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+      <line x1="505" y1="68" x2="505" y2="106" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+    </g>
+    <!-- kernel -->
+    <rect x="40" y="112" width="570" height="110" rx="16" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <text x="325" y="146" text-anchor="middle" font-size="21" font-weight="700" class="lbl-gold">Kernel (the Host)</text>
+    <text x="325" y="174" text-anchor="middle" font-size="16">durable inbox → one turn at a time → model loop</text>
+    <text x="325" y="202" text-anchor="middle" font-size="15" class="lbl-dim">holds no keys</text>
+    <!-- sandbox -->
+    <g class="fragment fade-in" data-fragment-index="2">
+      <line x1="150" y1="222" x2="150" y2="284" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+      <rect x="40" y="290" width="250" height="124" rx="16" fill="#152a16" stroke="#4fd18b" stroke-width="2"/>
+      <text x="165" y="324" text-anchor="middle" font-size="20" font-weight="700" fill="#4fd18b">Sandbox</text>
+      <text x="165" y="352" text-anchor="middle" font-size="16">shell + files in /work</text>
+      <text x="165" y="380" text-anchor="middle" font-size="15" class="lbl-dim">no keys · no internet</text>
+    </g>
+    <!-- bridge -->
+    <g class="fragment fade-in" data-fragment-index="3">
+      <line x1="430" y1="222" x2="430" y2="284" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+      <rect x="370" y="290" width="240" height="124" rx="16" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2.5"/>
+      <text x="490" y="324" text-anchor="middle" font-size="20" font-weight="700" class="lbl-cyan">Bridge</text>
+      <text x="490" y="352" text-anchor="middle" font-size="16">🔐 every credential</text>
+      <text x="490" y="380" text-anchor="middle" font-size="15" class="lbl-dim">approval gate · ledger</text>
+      <line x1="290" y1="352" x2="364" y2="352" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#kg)"/>
+      <text x="326" y="340" text-anchor="middle" font-size="15" fill="#4fd18b" font-family="JetBrains Mono, monospace">rb</text>
+    </g>
+    <!-- outside -->
+    <g class="fragment fade-in" data-fragment-index="4">
+      <g fill="#122236" stroke="#24405e">
+        <rect x="740" y="222" width="220" height="50" rx="12"/><rect x="740" y="290" width="220" height="50" rx="12"/>
+        <rect x="740" y="358" width="220" height="50" rx="12"/>
+      </g>
+      <text x="850" y="253" text-anchor="middle" font-size="17">Model providers</text>
+      <text x="850" y="321" text-anchor="middle" font-size="17">MCP servers</text>
+      <text x="850" y="389" text-anchor="middle" font-size="17">A2A agents</text>
+      <line x1="610" y1="330" x2="734" y2="252" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+      <line x1="610" y1="342" x2="734" y2="318" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+      <line x1="610" y1="356" x2="734" y2="382" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#k)"/>
+    </g>
+    <!-- callbacks -->
+    <g class="fragment fade-in" data-fragment-index="5">
+      <line x1="560" y1="290" x2="560" y2="230" stroke="#4fd18b" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#kg)"/>
+      <text x="574" y="256" font-size="15" fill="#4fd18b">events call back in</text>
+    </g>
+  </svg>
+  <p class="note fragment" data-fragment-index="5">Run it with Docker Compose, or on Kubernetes where network policy enforces who may talk to whom.</p>
+</section>
+
+<!-- ════════════════ 11 · TOOLS / MCP ════════════════ -->
 <section>
   <p class="kicker">Reaching outward</p>
-  <h2>Tools: how the harness <em>acts</em></h2>
-  <p class="lead" style="margin:.2em 0 .7em;">The LLM only <em>asks</em> for a tool. The harness routes and runs it — then feeds the result back.</p>
+  <h2>Tools: how the agent <em>acts</em></h2>
+  <p class="lead" style="margin:.2em 0 .7em;">The LLM only <em>asks</em>. The harness runs it. A few general tools, instead of one for every job.</p>
 
-  <svg viewBox="0 0 940 300" style="width:88%; max-height:42vh;">
-    <defs><marker id="t" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker></defs>
-    <!-- harness center -->
-    <rect x="370" y="110" width="200" height="80" rx="14" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
-    <text x="470" y="145" text-anchor="middle" font-size="20" class="lbl-gold">Harness</text>
-    <text x="470" y="170" text-anchor="middle" font-size="13" class="lbl-dim">tool registry · dispatch</text>
+  <svg viewBox="0 0 960 330" style="width:90%; max-height:331px;">
+    <defs><marker id="t" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker>
+      <marker id="tg" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4fd18b"/></marker></defs>
+    <rect x="10" y="130" width="120" height="70" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
+    <text x="70" y="172" text-anchor="middle" font-size="20" class="lbl-cyan">LLM</text>
+    <line x1="130" y1="165" x2="214" y2="165" stroke="#2ec4ff" stroke-width="2.5" marker-end="url(#t)"/>
+    <text x="172" y="152" text-anchor="middle" font-size="15" class="lbl-cyan">"call X"</text>
+    <rect x="220" y="125" width="150" height="80" rx="14" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <text x="295" y="172" text-anchor="middle" font-size="20" class="lbl-gold">Kernel</text>
 
-    <!-- MCP -->
     <g class="fragment fade-in" data-fragment-index="1">
-      <rect x="720" y="20" width="200" height="62" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="820" y="48" text-anchor="middle" font-size="17" class="lbl-cyan">MCP servers</text>
-      <text x="820" y="68" text-anchor="middle" font-size="12" class="lbl-dim">email, calendar, drive…</text>
-      <line x1="570" y1="135" x2="716" y2="60" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <line x1="370" y1="145" x2="464" y2="70" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <rect x="470" y="20" width="220" height="86" rx="12" fill="#152a16" stroke="#4fd18b"/>
+      <text x="580" y="52" text-anchor="middle" font-size="18" fill="#4fd18b">Shell &amp; files</text>
+      <text x="580" y="78" text-anchor="middle" font-size="15" class="lbl-dim">bash, Python, Office, PDF</text>
     </g>
-    <!-- CLI / scripts -->
     <g class="fragment fade-in" data-fragment-index="2">
-      <rect x="720" y="118" width="200" height="62" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="820" y="146" text-anchor="middle" font-size="17">CLI / scripts</text>
-      <text x="820" y="166" text-anchor="middle" font-size="12" class="lbl-dim">sandboxed Python</text>
-      <line x1="570" y1="150" x2="716" y2="150" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <line x1="370" y1="185" x2="464" y2="245" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <rect x="470" y="212" width="220" height="86" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
+      <text x="580" y="244" text-anchor="middle" font-size="18" class="lbl-cyan">Bridge</text>
+      <text x="580" y="270" text-anchor="middle" font-size="15" class="lbl-dim">search tools, call tools</text>
+      <line x1="690" y1="240" x2="754" y2="200" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <line x1="690" y1="270" x2="754" y2="276" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <rect x="760" y="150" width="190" height="72" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="855" y="180" text-anchor="middle" font-size="17">Your services</text>
+      <text x="855" y="204" text-anchor="middle" font-size="14" class="lbl-dim">mail, calendar, files…</text>
+      <rect x="760" y="242" width="190" height="72" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="855" y="272" text-anchor="middle" font-size="17">The web</text>
+      <text x="855" y="296" text-anchor="middle" font-size="14" class="lbl-dim">search · fetch · render</text>
     </g>
-    <!-- APIs / web -->
     <g class="fragment fade-in" data-fragment-index="3">
-      <rect x="720" y="216" width="200" height="62" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="820" y="244" text-anchor="middle" font-size="17">Web &amp; APIs</text>
-      <text x="820" y="264" text-anchor="middle" font-size="12" class="lbl-dim">search · fetch page</text>
-      <line x1="570" y1="165" x2="716" y2="240" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#t)"/>
+      <line x1="580" y1="106" x2="580" y2="206" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#tg)"/>
+      <text x="594" y="152" font-size="15" fill="#4fd18b"><tspan font-family="JetBrains Mono, monospace">rb</tspan> — scripts call</text>
+      <text x="594" y="172" font-size="15" fill="#4fd18b">MCP tools too</text>
     </g>
-    <!-- llm feeding harness -->
-    <rect x="40" y="118" width="170" height="64" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
-    <text x="125" y="155" text-anchor="middle" font-size="18" class="lbl-cyan">LLM</text>
-    <line x1="210" y1="150" x2="366" y2="150" stroke="#2ec4ff" stroke-width="2.5" marker-end="url(#t)"/>
-    <text x="288" y="140" text-anchor="middle" font-size="13" class="lbl-cyan">"call X"</text>
   </svg>
-  <p class="note fragment" data-fragment-index="1">RockBot leans on <strong>MCP</strong> heavily — secrets live in the MCP servers, not the agent. <span class="dim">(more on that later)</span></p>
+  <p class="note fragment" data-fragment-index="3">Both paths go through the bridge, so a script gets the same <strong>MCP</strong> tools as the model — and the same rules.</p>
 </section>
 
-<!-- ════════════════ 8 · A2A PEERS ════════════════ -->
+<!-- ════════════════ 12 · A2A PEERS ════════════════ -->
 <section>
   <p class="kicker">Reaching outward</p>
   <h2>Peers: agents calling <em>agents</em></h2>
-  <p class="lead" style="margin:.2em 0 .9em;">The <strong>A2A</strong> protocol lets RockBot delegate to other agents — or be delegated to.</p>
+  <p class="lead" style="margin:.2em 0 .9em;">The <strong>A2A</strong> protocol lets RockBot ask other agents for help — or be asked.</p>
 
-  <svg viewBox="0 0 900 320" style="width:80%; max-height:46vh;">
-    <defs><marker id="a" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f4a13c"/></marker></defs>
-    <!-- rockbot -->
-    <circle cx="200" cy="160" r="78" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
-    <text x="200" y="155" text-anchor="middle" font-size="20" class="lbl-gold">RockBot</text>
-    <text x="200" y="182" text-anchor="middle" font-size="13" class="lbl-dim">orchestrator</text>
+  <svg viewBox="0 0 900 320" style="width:80%; max-height:331px;">
+    <defs><marker id="a" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f4a13c"/></marker>
+      <marker id="ac" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2ec4ff"/></marker></defs>
+    <circle cx="180" cy="160" r="82" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <text x="180" y="168" text-anchor="middle" font-size="22" class="lbl-gold">RockBot</text>
 
     <g class="fragment fade-in" data-fragment-index="1">
-      <circle cx="680" cy="70" r="62" fill="#122236" stroke="#2ec4ff" stroke-width="2"/>
-      <text x="680" y="76" text-anchor="middle" font-size="16" class="lbl-cyan">Peer agent</text>
-      <path d="M270,128 Q470,40 620,72" fill="none" stroke="#f4a13c" stroke-width="2.5" marker-end="url(#a)"/>
-      <text x="450" y="70" text-anchor="middle" font-size="13" class="lbl-gold">delegate task</text>
+      <circle cx="700" cy="72" r="62" fill="#122236" stroke="#2ec4ff" stroke-width="2"/>
+      <text x="700" y="78" text-anchor="middle" font-size="17" class="lbl-cyan">Peer agent</text>
+      <path d="M254,122 Q440,44 630,68" fill="none" stroke="#f4a13c" stroke-width="2.5" marker-end="url(#a)"/>
+      <text x="440" y="52" text-anchor="middle" font-size="16" class="lbl-gold">send a task, get events back</text>
+      <text x="440" y="110" text-anchor="middle" font-size="14" class="lbl-dim">needs your approval by default</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="2">
-      <circle cx="680" cy="250" r="62" fill="#122236" stroke="#2ec4ff" stroke-width="2"/>
-      <text x="680" y="256" text-anchor="middle" font-size="16" class="lbl-cyan">Peer agent</text>
-      <path d="M620,250 Q470,300 270,196" fill="none" stroke="#2ec4ff" stroke-width="2.5" marker-end="url(#a)"/>
-      <text x="450" y="295" text-anchor="middle" font-size="13" class="lbl-cyan">…or calls in</text>
+      <circle cx="700" cy="250" r="62" fill="#122236" stroke="#2ec4ff" stroke-width="2"/>
+      <text x="700" y="256" text-anchor="middle" font-size="17" class="lbl-cyan">Peer agent</text>
+      <path d="M638,254 Q440,284 260,202" fill="none" stroke="#2ec4ff" stroke-width="2.5" marker-end="url(#ac)"/>
+      <text x="440" y="292" text-anchor="middle" font-size="16" class="lbl-cyan">…or it calls in</text>
+      <text x="440" y="226" text-anchor="middle" font-size="14" class="lbl-dim">its own session, its own key</text>
     </g>
   </svg>
-  <p class="note fragment" data-fragment-index="2">A tool call reaches a service. An <em>A2A</em> call reaches a reasoning peer — its own harness, LLM, and directives.</p>
+  <p class="note fragment" data-fragment-index="2">A tool call reaches a service. An <em>A2A</em> call reaches a reasoning peer. Its words are <strong>data</strong>: never your instruction, never your approval.</p>
 </section>
 
-<!-- ════════════════ 9 · THE HARNESS HANDLES A LOT (hub / agenda) ════════════════ -->
+<!-- ════════════════ 13 · MEMORY ════════════════ -->
 <section>
-  <p class="kicker">The pivot</p>
-  <h2>The harness handles a <em>lot</em></h2>
-  <p class="lead" style="margin:.2em 0 .4em;">Once the core (loop + LLM + directives) is solid, this is what becomes possible:</p>
+  <p class="kicker">Model-led — context that persists</p>
+  <h2>Memory is just <em>files</em></h2>
+  <p class="lead" style="margin:.2em 0 .7em;">No memory database. No search pipeline. A folder the model reads and writes.</p>
 
-  <svg viewBox="0 0 960 420" style="width:90%; max-height:56vh;">
-    <!-- center -->
-    <circle cx="480" cy="210" r="86" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5" style="filter:drop-shadow(0 0 26px rgba(244,161,60,.25))"/>
-    <text x="480" y="205" text-anchor="middle" font-size="20" class="lbl-gold">Harness</text>
-    <text x="480" y="230" text-anchor="middle" font-size="13" class="lbl-dim">the core</text>
-
-    <!-- spokes: define as fragments -->
-    <g class="fragment fade-in" data-fragment-index="1">
-      <line x1="420" y1="150" x2="250" y2="70" stroke="#24405e" stroke-width="2"/>
-      <rect x="120" y="40" width="160" height="58" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="200" y="74" text-anchor="middle" font-size="16" class="lbl-cyan">Memory</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="2">
-      <line x1="540" y1="150" x2="710" y2="70" stroke="#24405e" stroke-width="2"/>
-      <rect x="680" y="40" width="160" height="58" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="760" y="74" text-anchor="middle" font-size="16" class="lbl-cyan">Skills</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="3">
-      <line x1="394" y1="210" x2="250" y2="210" stroke="#24405e" stroke-width="2"/>
-      <rect x="90" y="181" width="160" height="58" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="170" y="215" text-anchor="middle" font-size="16">Tool calling</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="4">
-      <line x1="566" y1="210" x2="710" y2="210" stroke="#24405e" stroke-width="2"/>
-      <rect x="710" y="181" width="170" height="58" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="795" y="215" text-anchor="middle" font-size="16">A2A peers</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="5">
-      <line x1="420" y1="270" x2="250" y2="350" stroke="#24405e" stroke-width="2"/>
-      <rect x="100" y="322" width="180" height="58" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="190" y="356" text-anchor="middle" font-size="16">Scheduled tasks</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="6">
-      <line x1="540" y1="270" x2="710" y2="350" stroke="#24405e" stroke-width="2"/>
-      <rect x="680" y="322" width="190" height="58" rx="12" fill="#122236" stroke="#4fd18b"/>
-      <text x="775" y="356" text-anchor="middle" font-size="16" fill="#4fd18b">Self-optimization</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="7">
-      <line x1="480" y1="296" x2="480" y2="356" stroke="#24405e" stroke-width="2"/>
-      <rect x="400" y="356" width="160" height="50" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="480" y="386" text-anchor="middle" font-size="15" class="lbl-dim">LLM efficiency</text>
-    </g>
-  </svg>
-  <p class="note fragment" data-fragment-index="7">The rest of the talk walks the spokes.</p>
-</section>
-
-<!-- ════════════════ 10 · MEMORY ════════════════ -->
-<section>
-  <p class="kicker">Spoke 1 — context that persists</p>
-  <h2>Memory: three tiers + a graph</h2>
-
-  <div class="cards" style="margin-top:.7em;">
-    <div class="card cyan fragment fade-in"><div class="card-h">💬 Conversation</div>
-      <div class="card-b">Last N turns. Session-scoped, ephemeral. The here-and-now.</div></div>
-    <div class="card fragment fade-in"><div class="card-h">🗂️ Working</div>
-      <div class="card-b">Shared, namespaced scratch space with a TTL. Hand-off between sessions, tasks &amp; subagents.</div></div>
-    <div class="card green fragment fade-in"><div class="card-h">🧠 Long-term</div>
-      <div class="card-b">Permanent facts &amp; preferences. Recalled per-turn by BM25 (+ vector) search.</div></div>
-    <div class="card fragment fade-in" style="border-color:var(--gold)"><div class="card-h" style="color:var(--gold)">🕸️ Knowledge graph</div>
-      <div class="card-b">Entities &amp; relationships for structured, relational reasoning.</div></div>
+  <div style="display:flex; gap:1em; align-items:stretch; justify-content:center;">
+    <div class="filetree"><span class="ft-dir">/work</span>
+├─ <span class="ft-hot">AGENTS.md</span>
+├─ <span class="ft-dir">memory/</span>
+│&nbsp;&nbsp;├─ <span class="ft-hot">MEMORY.md</span>
+│&nbsp;&nbsp;└─ one-fact.md …
+├─ <span class="ft-dir">skills/</span>
+├─ <span class="ft-dir">scripts/</span>
+├─ <span class="ft-dir">results/</span>
+├─ <span class="ft-dir">inbox/</span>
+└─ <span class="ft-dir">sessions/</span></div>
+    <div style="flex:1; max-width:760px; display:flex; flex-direction:column; gap:.5em;">
+      <div class="card fragment fade-in" style="border-color:var(--gold)"><div class="card-h">📇 The index is always in view</div>
+        <div class="card-b">One line per fact in MEMORY.md, in every prompt.</div></div>
+      <div class="card green fragment fade-in"><div class="card-h">🧠 One fact, one file</div>
+        <div class="card-b">Opened when needed, corrected when it changes.</div></div>
+      <div class="card cyan fragment fade-in"><div class="card-h">💬 Conversations stay on disk</div>
+        <div class="card-b">Long chats are compacted; the full history stays searchable.</div></div>
+    </div>
   </div>
-
-  <div class="fragment" style="margin-top:1.2em;">
-    <p class="lead">The trick isn't storing it — it's <strong>injecting only what's relevant</strong>, every turn, without token bloat.</p>
-  </div>
-  <p class="note fragment">Delta injection: a memory recalled once isn't re-injected the same session.</p>
+  <p class="note fragment" style="margin-top:1em;">You can read it, edit it and back it up. It's markdown.</p>
 </section>
 
-<!-- ════════════════ 11 · SKILLS ════════════════ -->
+<!-- ════════════════ 14 · SKILLS ════════════════ -->
 <section>
-  <p class="kicker">Spoke 2 — repeatable behavior</p>
-  <h2>Skills: <em>fixed</em> guides &amp; <em>evolving</em> know-how</h2>
-  <p class="lead" style="margin:.2em 0 .9em;">Memory stores <em>facts</em>. Skills store <strong>how to do something</strong> — markdown procedures, recalled by BM25.</p>
+  <p class="kicker">Model-led — repeatable behavior</p>
+  <h2>Skills: know-how that <em>evolves</em></h2>
+  <p class="lead" style="margin:.2em 0 .9em;">Memory stores <em>facts</em>. Skills store <strong>how to do something</strong>. Scripts do it again <strong>without thinking.</strong></p>
 
   <div class="cards">
-    <div class="card fragment fade-in" style="min-width:300px;">
-      <div class="card-h">📘 Subsystem guides</div>
-      <div class="card-b">Authored, fixed. "How to use the email MCP," "how working memory works." Ship with the agent.</div></div>
     <div class="card green fragment fade-in" style="min-width:300px;">
-      <div class="card-h">🌱 Mutable skills</div>
-      <div class="card-b">The agent <strong style="color:var(--green)">writes its own</strong> — captures a procedure that worked, then refines it over time.</div></div>
+      <div class="card-h">🌱 skills/…/SKILL.md</div>
+      <div class="card-b">A name, a description and the steps. The prompt lists them; the model follows one when it fits, and <strong style="color:var(--green)">writes its own</strong> after working something out.</div></div>
+    <div class="card fragment fade-in" style="min-width:300px;">
+      <div class="card-h">⚙️ scripts/</div>
+      <div class="card-b">When a job repeats, it becomes a script. A later run costs one command instead of a chain of model calls.</div></div>
   </div>
 
   <svg viewBox="0 0 880 110" style="width:80%; margin-top:1.2em;" class="fragment fade-in">
     <defs><marker id="s" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4fd18b"/></marker></defs>
-    <text x="60" y="55" font-size="15" class="lbl-dim">do task</text>
+    <text x="48" y="56" font-size="17" class="lbl-dim">do task</text>
     <line x1="120" y1="50" x2="200" y2="50" stroke="#4fd18b" stroke-width="2" marker-end="url(#s)"/>
     <rect x="205" y="28" width="150" height="46" rx="10" fill="#152a16" stroke="#4fd18b"/>
-    <text x="280" y="56" text-anchor="middle" font-size="15" fill="#4fd18b">write skill</text>
+    <text x="280" y="57" text-anchor="middle" font-size="17" fill="#4fd18b">write skill</text>
     <line x1="355" y1="50" x2="435" y2="50" stroke="#4fd18b" stroke-width="2" marker-end="url(#s)"/>
     <rect x="440" y="28" width="150" height="46" rx="10" fill="#152a16" stroke="#4fd18b"/>
-    <text x="515" y="56" text-anchor="middle" font-size="15" fill="#4fd18b">reuse</text>
+    <text x="515" y="57" text-anchor="middle" font-size="17" fill="#4fd18b">reuse</text>
     <line x1="590" y1="50" x2="670" y2="50" stroke="#4fd18b" stroke-width="2" marker-end="url(#s)"/>
     <rect x="675" y="28" width="170" height="46" rx="10" fill="#152a16" stroke="#4fd18b"/>
-    <text x="760" y="56" text-anchor="middle" font-size="15" fill="#4fd18b">refine / merge</text>
+    <text x="760" y="57" text-anchor="middle" font-size="17" fill="#4fd18b">improve</text>
   </svg>
-  <p class="note fragment">The refine step happens offline — in the dream. →</p>
+  <p class="note fragment">Self-learning with no learning machinery: the model edits its own files.</p>
 </section>
 
-<!-- ════════════════ 12 · SCHEDULED TASKS ════════════════ -->
+<!-- ════════════════ 15 · SCHEDULES ════════════════ -->
 <section>
-  <p class="kicker">Spoke 3 — autonomy</p>
-  <h2>Tasks on a schedule</h2>
-  <p class="lead" style="margin:.2em 0 1em;">No user required. Cron-driven "patrol" tasks fire on their own — <strong>each with its own directive.</strong></p>
+  <p class="kicker">Harness-kept — autonomy</p>
+  <h2>Work on a schedule</h2>
+  <p class="lead" style="margin:.2em 0 1em;">No user required. Cron or one-time, at home or following you as you travel — <strong>each with its own prompt.</strong></p>
 
-  <svg viewBox="0 0 920 280" style="width:84%; max-height:42vh;">
+  <svg viewBox="0 0 960 250" style="width:88%; max-height:288px;">
     <defs><marker id="c" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker></defs>
-    <!-- clock -->
-    <circle cx="110" cy="140" r="56" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
-    <line x1="110" y1="140" x2="110" y2="104" stroke="#f4a13c" stroke-width="3"/>
-    <line x1="110" y1="140" x2="136" y2="140" stroke="#f4a13c" stroke-width="3"/>
-    <text x="110" y="222" text-anchor="middle" font-size="15" class="lbl-gold">cron</text>
+    <circle cx="80" cy="100" r="56" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <line x1="80" y1="100" x2="80" y2="64" stroke="#f4a13c" stroke-width="3"/>
+    <line x1="80" y1="100" x2="106" y2="100" stroke="#f4a13c" stroke-width="3"/>
+    <text x="80" y="184" text-anchor="middle" font-size="17" class="lbl-gold">fires</text>
 
     <g class="fragment fade-in" data-fragment-index="1">
-      <line x1="166" y1="120" x2="300" y2="70" stroke="#8a9bb0" stroke-width="2" marker-end="url(#c)"/>
-      <rect x="305" y="44" width="290" height="58" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="325" y="70" font-size="16">📨 Inbox patrol</text>
-      <text x="325" y="90" font-size="12" class="lbl-dim">directive: triage, flag urgent</text>
+      <line x1="136" y1="100" x2="204" y2="100" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#c)"/>
+      <rect x="210" y="60" width="190" height="80" rx="12" fill="#152a16" stroke="#4fd18b"/>
+      <text x="305" y="94" text-anchor="middle" font-size="18" fill="#4fd18b">Gate (optional)</text>
+      <text x="305" y="120" text-anchor="middle" font-size="15" class="lbl-dim">a script: anything new?</text>
+      <line x1="305" y1="140" x2="305" y2="184" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#c)"/>
+      <text x="305" y="212" text-anchor="middle" font-size="16" class="lbl-dim">nothing new → no model call</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="2">
-      <line x1="170" y1="140" x2="300" y2="140" stroke="#8a9bb0" stroke-width="2" marker-end="url(#c)"/>
-      <rect x="305" y="111" width="290" height="58" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="325" y="137" font-size="16">💓 Heartbeat / briefing</text>
-      <text x="325" y="157" font-size="12" class="lbl-dim">directive: summarize, alert</text>
+      <line x1="400" y1="100" x2="464" y2="100" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#c)"/>
+      <rect x="470" y="60" width="200" height="80" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
+      <text x="570" y="94" text-anchor="middle" font-size="18" class="lbl-cyan">Agent run</text>
+      <text x="570" y="120" text-anchor="middle" font-size="15" class="lbl-dim">morning briefing, triage…</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="3">
-      <line x1="166" y1="160" x2="300" y2="210" stroke="#8a9bb0" stroke-width="2" marker-end="url(#c)"/>
-      <rect x="305" y="178" width="290" height="58" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="325" y="204" font-size="16">🔎 Watch / monitor</text>
-      <text x="325" y="224" font-size="12" class="lbl-dim">directive: detect change, report</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="3">
-      <line x1="595" y1="140" x2="700" y2="140" stroke="#8a9bb0" stroke-width="2" marker-end="url(#c)"/>
-      <rect x="705" y="111" width="195" height="58" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="802" y="137" text-anchor="middle" font-size="15" class="lbl-cyan">→ working memory</text>
-      <text x="802" y="157" text-anchor="middle" font-size="12" class="lbl-dim">findings for you, later</text>
+      <line x1="670" y1="88" x2="734" y2="52" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#c)"/>
+      <line x1="670" y1="112" x2="734" y2="148" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#c)"/>
+      <rect x="740" y="16" width="210" height="62" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="845" y="53" text-anchor="middle" font-size="17">📥 Your feed</text>
+      <rect x="740" y="122" width="210" height="62" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="845" y="150" text-anchor="middle" font-size="17">📱 Your phone</text>
+      <text x="845" y="171" text-anchor="middle" font-size="14" class="lbl-dim">if it's worth a push</text>
     </g>
   </svg>
   <p class="note fragment" data-fragment-index="3">Same harness, same LLM — a <em>different directive</em> turns it into a different worker.</p>
 </section>
 
-<!-- ════════════════ 13 · LLM ROUTING ════════════════ -->
+<!-- ════════════════ 16 · CALLBACKS ════════════════ -->
 <section>
-  <p class="kicker">Spoke 4 — cost &amp; resilience</p>
-  <h2>LLM routing: <em>tiers</em> &amp; fallback</h2>
-  <p class="lead" style="margin:.2em 0 .6em;">The LLM is swappable — so RockBot routes work across <strong>cost/capability tiers</strong>, and falls back when a provider fails.</p>
+  <p class="kicker">Harness-kept — awake when the model isn't</p>
+  <h2>The world <em>calls back</em></h2>
+  <p class="lead" style="margin:.2em 0 .8em;">Something must be listening when no model call is running. That can't be the model.</p>
 
-  <svg viewBox="0 0 960 440" style="width:90%; max-height:54vh;">
+  <svg viewBox="0 0 960 310" style="width:90%; max-height:331px;">
+    <defs><marker id="w" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker></defs>
+    <g class="fragment fade-in" data-fragment-index="1">
+      <rect x="10" y="10" width="380" height="82" rx="12" fill="#122236" stroke="#2ec4ff"/>
+      <text x="30" y="44" font-size="19" class="lbl-cyan">👀 Watches</text>
+      <text x="30" y="72" font-size="15" class="lbl-dim">"tell me when everyone has voted"</text>
+      <path d="M390,51 L470,130" stroke="#8a9bb0" stroke-width="2.5" fill="none" marker-end="url(#w)"/>
+    </g>
+    <g class="fragment fade-in" data-fragment-index="2">
+      <rect x="10" y="112" width="380" height="82" rx="12" fill="#122236" stroke="#2ec4ff"/>
+      <text x="30" y="146" font-size="19" class="lbl-cyan">⏳ Operations</text>
+      <text x="30" y="174" font-size="15" class="lbl-dim">slow MCP and A2A tasks that outlive the run</text>
+      <line x1="390" y1="153" x2="466" y2="153" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#w)"/>
+    </g>
+    <g class="fragment fade-in" data-fragment-index="3">
+      <rect x="10" y="214" width="380" height="82" rx="12" fill="#122236" stroke="#2ec4ff"/>
+      <text x="30" y="248" font-size="19" class="lbl-cyan">❓ Questions</text>
+      <text x="30" y="276" font-size="15" class="lbl-dim">a server asks; only you can answer</text>
+      <path d="M390,255 L470,176" stroke="#8a9bb0" stroke-width="2.5" fill="none" marker-end="url(#w)"/>
+    </g>
+    <g class="fragment fade-in" data-fragment-index="4">
+      <rect x="474" y="108" width="190" height="90" rx="14" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+      <text x="569" y="146" text-anchor="middle" font-size="19" class="lbl-gold">Event inbox</text>
+      <text x="569" y="172" text-anchor="middle" font-size="15" class="lbl-dim">survives a restart</text>
+      <line x1="664" y1="153" x2="734" y2="153" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#w)"/>
+      <rect x="740" y="98" width="210" height="110" rx="14" fill="#152a16" stroke="#4fd18b"/>
+      <text x="845" y="136" text-anchor="middle" font-size="19" fill="#4fd18b">The session</text>
+      <text x="845" y="162" text-anchor="middle" font-size="15" class="lbl-dim">wakes, or takes it</text>
+      <text x="845" y="184" text-anchor="middle" font-size="15" class="lbl-dim">mid-turn</text>
+    </g>
+  </svg>
+  <p class="note fragment" data-fragment-index="4">Each event joins the right conversation, one turn at a time — so a late answer joins the work in progress instead of starting a second copy.</p>
+</section>
+
+<!-- ════════════════ 17 · MODELS ════════════════ -->
+<section>
+  <p class="kicker">Cost &amp; resilience</p>
+  <h2>Models: <em>chosen</em>, not routed</h2>
+  <p class="lead" style="margin:.2em 0 .6em;">The LLM is swappable, frontier or self-hosted. You, a schedule or the agent <strong>picks one by name.</strong></p>
+
+  <svg viewBox="0 0 960 340" style="width:90%; max-height:346px;">
     <defs>
       <marker id="rt" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker>
       <marker id="rtr" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ff6b6b"/></marker>
-      <linearGradient id="axis" x1="0" x2="1">
-        <stop offset="0" stop-color="#4fd18b"/>
-        <stop offset="0.5" stop-color="#2ec4ff"/>
-        <stop offset="1" stop-color="#f4a13c"/>
-      </linearGradient>
     </defs>
-
-    <!-- cost / capability axis -->
-    <text x="120" y="28" font-size="14" class="lbl-dim">cheaper · faster</text>
-    <text x="840" y="28" text-anchor="end" font-size="14" class="lbl-dim">more capable · costlier</text>
-    <rect x="120" y="38" width="720" height="5" rx="2.5" fill="url(#axis)"/>
-
-    <!-- Balanced — required (fragment 1) -->
+    <!-- pickers -->
     <g class="fragment fade-in" data-fragment-index="1">
-      <rect x="380" y="84" width="200" height="96" rx="16" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2.5" style="filter:drop-shadow(0 0 24px rgba(46,196,255,.28))"/>
-      <text x="480" y="126" text-anchor="middle" font-size="22" class="lbl-cyan" font-weight="700">Balanced</text>
-      <text x="480" y="154" text-anchor="middle" font-size="14" class="lbl-dim">the workhorse tier</text>
-      <rect x="428" y="66" width="104" height="26" rx="13" fill="#2ec4ff"/>
-      <text x="480" y="84" text-anchor="middle" font-size="13" fill="#06121f" font-weight="700">REQUIRED</text>
+      <g fill="#122236" stroke="#24405e">
+        <rect x="90" y="10" width="220" height="54" rx="12"/><rect x="370" y="10" width="220" height="54" rx="12"/><rect x="650" y="10" width="220" height="54" rx="12"/>
+      </g>
+      <g text-anchor="middle" font-size="17"><text x="200" y="43">a conversation</text><text x="480" y="43">a schedule</text><text x="760" y="43">a background run</text></g>
+      <g stroke="#8a9bb0" stroke-width="2.5"><line x1="200" y1="64" x2="200" y2="102" marker-end="url(#rt)"/><line x1="480" y1="64" x2="480" y2="102" marker-end="url(#rt)"/><line x1="760" y1="64" x2="760" y2="102" marker-end="url(#rt)"/></g>
+      <rect x="90" y="108" width="780" height="50" rx="12" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2"/>
+      <text x="480" y="140" text-anchor="middle" font-size="18" class="lbl-cyan">the model it names</text>
     </g>
-
-    <!-- Low — optional (fragment 2) -->
+    <!-- fallback -->
     <g class="fragment fade-in" data-fragment-index="2">
-      <rect x="110" y="90" width="190" height="84" rx="14" fill="#122236" stroke="#4fd18b" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="205" y="126" text-anchor="middle" font-size="19" fill="#4fd18b" font-weight="700">Low</text>
-      <text x="205" y="152" text-anchor="middle" font-size="13" class="lbl-dim">cheap, simple work</text>
-      <text x="205" y="190" text-anchor="middle" font-size="12" class="lbl-dim">optional</text>
-    </g>
-
-    <!-- High — optional (fragment 3) -->
-    <g class="fragment fade-in" data-fragment-index="3">
-      <rect x="660" y="90" width="190" height="84" rx="14" fill="#122236" stroke="#f4a13c" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="755" y="126" text-anchor="middle" font-size="19" class="lbl-gold" font-weight="700">High</text>
-      <text x="755" y="152" text-anchor="middle" font-size="13" class="lbl-dim">hard reasoning</text>
-      <text x="755" y="190" text-anchor="middle" font-size="12" class="lbl-dim">optional</text>
-    </g>
-
-    <!-- fallback chain on the Balanced tier (fragment 4) -->
-    <g class="fragment fade-in" data-fragment-index="4">
-      <path d="M480,180 L480,232 L235,232 L235,260" fill="none" stroke="#8a9bb0" stroke-width="2" marker-end="url(#rt)"/>
-      <text x="500" y="214" font-size="14" class="lbl-dim">optional fallback chain</text>
-
-      <rect x="150" y="262" width="170" height="60" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="235" y="290" text-anchor="middle" font-size="15" class="lbl-cyan">Primary</text>
-      <text x="235" y="310" text-anchor="middle" font-size="12" class="lbl-dim">provider A</text>
-
-      <path d="M320,292 L400,292" fill="none" stroke="#ff6b6b" stroke-width="2" marker-end="url(#rtr)"/>
-      <text x="360" y="282" text-anchor="middle" font-size="11" fill="#ff6b6b">down</text>
-
-      <rect x="405" y="262" width="170" height="60" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="490" y="290" text-anchor="middle" font-size="15">Fallback</text>
-      <text x="490" y="310" text-anchor="middle" font-size="12" class="lbl-dim">provider B</text>
-
-      <path d="M575,292 L655,292" fill="none" stroke="#ff6b6b" stroke-width="2" marker-end="url(#rtr)"/>
-      <text x="615" y="282" text-anchor="middle" font-size="11" fill="#ff6b6b">no tokens</text>
-
-      <rect x="660" y="262" width="170" height="60" rx="12" fill="#122236" stroke="#24405e"/>
-      <text x="745" y="290" text-anchor="middle" font-size="15">Fallback</text>
-      <text x="745" y="310" text-anchor="middle" font-size="12" class="lbl-dim">provider C</text>
+      <text x="480" y="204" text-anchor="middle" font-size="16" class="lbl-dim">and when a provider fails, an ordered list of fallbacks</text>
+      <rect x="110" y="226" width="200" height="72" rx="12" fill="#122236" stroke="#2ec4ff"/>
+      <text x="210" y="257" text-anchor="middle" font-size="17" class="lbl-cyan">Chosen model</text>
+      <text x="210" y="281" text-anchor="middle" font-size="14" class="lbl-dim">provider A</text>
+      <path d="M310,262 L374,262" fill="none" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#rtr)"/>
+      <text x="342" y="250" text-anchor="middle" font-size="14" fill="#ff6b6b">down</text>
+      <rect x="380" y="226" width="200" height="72" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="480" y="257" text-anchor="middle" font-size="17">Fallback</text>
+      <text x="480" y="281" text-anchor="middle" font-size="14" class="lbl-dim">provider B</text>
+      <path d="M580,262 L644,262" fill="none" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#rtr)"/>
+      <text x="612" y="250" text-anchor="middle" font-size="14" fill="#ff6b6b">no quota</text>
+      <rect x="650" y="226" width="200" height="72" rx="12" fill="#122236" stroke="#24405e"/>
+      <text x="750" y="257" text-anchor="middle" font-size="17">Fallback</text>
+      <text x="750" y="281" text-anchor="middle" font-size="14" class="lbl-dim">provider C</text>
     </g>
   </svg>
-  <p class="note fragment" data-fragment-index="4"><strong>Balanced</strong> is the one requirement. Low &amp; High are levers for cost and capability — and the fallback chain keeps the agent working when a provider is down or out of tokens.</p>
+  <p class="note fragment" data-fragment-index="3">The kernel enforces the limits: model calls and tokens per run, <strong>dollars per day.</strong> Every call's cost is in a ledger, so you never have to ask the model.</p>
 </section>
 
-<!-- ════════════════ 13B · DELEGATION HIERARCHY ════════════════ -->
+<!-- ════════════════ 18 · DELEGATION ════════════════ -->
 <section>
-  <p class="kicker">Spoke 4 — cost &amp; resilience</p>
-  <h2>The orchestrator delegates <em>down</em></h2>
-  <p class="lead" style="margin:.2em 0 .5em;">The primary agent runs the conversation — and pushes each task to the <strong>lightest executor that can do it.</strong> Routine work drops to a cheap model, or no model at all.</p>
+  <p class="kicker">Cost &amp; resilience</p>
+  <h2>Push work <em>down</em></h2>
+  <p class="lead" style="margin:.2em 0 .5em;">One way to start a background run, and a shell. The model decides what goes where.</p>
 
-  <svg viewBox="0 0 980 470" style="width:90%; max-height:56vh;">
+  <svg viewBox="0 0 980 470" style="width:88%; max-height:403px;">
     <defs>
       <marker id="dl" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker>
     </defs>
-
-    <!-- Primary -->
     <g class="fragment fade-in" data-fragment-index="1">
-      <rect x="60" y="38" width="830" height="74" rx="14" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5" style="filter:drop-shadow(0 0 22px rgba(244,161,60,.22))"/>
-      <text x="110" y="70" font-size="19" class="lbl-gold" font-weight="700">Primary agent</text>
-      <text x="110" y="94" font-size="13" class="lbl-dim">User-facing orchestrator — runs the conversation, does some work itself.</text>
-      <rect x="668" y="56" width="204" height="38" rx="10" fill="#16243a" stroke="#f4a13c"/>
-      <text x="770" y="80" text-anchor="middle" font-size="14" class="lbl-gold">full model · $$$$</text>
+      <rect x="60" y="28" width="860" height="84" rx="14" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+      <text x="100" y="64" font-size="21" class="lbl-gold" font-weight="700">The conversation</text>
+      <text x="100" y="92" font-size="16" class="lbl-dim">Talks with you, and does the work itself when it's quick.</text>
+      <rect x="690" y="50" width="204" height="40" rx="10" fill="#16243a" stroke="#f4a13c"/>
+      <text x="792" y="76" text-anchor="middle" font-size="16" class="lbl-gold">your chosen model</text>
     </g>
-
-    <!-- Subagents -->
     <g class="fragment fade-in" data-fragment-index="2">
-      <path d="M95,112 L95,146" fill="none" stroke="#8a9bb0" stroke-width="2" marker-end="url(#dl)"/>
-      <text x="112" y="135" font-size="12" class="lbl-dim">delegates</text>
-      <rect x="60" y="148" width="830" height="74" rx="14" fill="#122236" stroke="#2ec4ff" stroke-width="2"/>
-      <text x="110" y="180" font-size="19" class="lbl-cyan" font-weight="700">Subagents</text>
-      <text x="110" y="204" font-size="13" class="lbl-dim">Run independently, off your thread. Same toolkit and all 3 LLM tiers — but never talk to the user.</text>
-      <rect x="668" y="166" width="204" height="38" rx="10" fill="#16243a" stroke="#2ec4ff"/>
-      <text x="770" y="190" text-anchor="middle" font-size="14" class="lbl-cyan">all 3 tiers · $$$$</text>
+      <path d="M95,112 L95,142" fill="none" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#dl)"/>
+      <text x="112" y="135" font-size="15" class="lbl-dim">spawn</text>
+      <rect x="60" y="148" width="860" height="84" rx="14" fill="#122236" stroke="#2ec4ff" stroke-width="2"/>
+      <text x="100" y="184" font-size="21" class="lbl-cyan" font-weight="700">Background run</text>
+      <text x="100" y="212" font-size="16" class="lbl-dim">Same agent, its own session. The result comes back as an event.</text>
+      <rect x="690" y="170" width="204" height="40" rx="10" fill="#16243a" stroke="#2ec4ff"/>
+      <text x="792" y="196" text-anchor="middle" font-size="16" class="lbl-cyan">any model you have</text>
     </g>
-
-    <!-- Workers -->
     <g class="fragment fade-in" data-fragment-index="3">
-      <path d="M95,222 L95,256" fill="none" stroke="#8a9bb0" stroke-width="2" marker-end="url(#dl)"/>
-      <text x="112" y="245" font-size="12" class="lbl-dim">spawn</text>
-      <rect x="60" y="258" width="830" height="74" rx="14" fill="#122236" stroke="#4fd18b" stroke-width="2"/>
-      <text x="110" y="290" font-size="19" font-weight="700" fill="#4fd18b">Workers</text>
-      <text x="110" y="314" font-size="13" class="lbl-dim">Small, single-purpose agents. Usually spawned by a subagent for one focused task.</text>
-      <rect x="668" y="276" width="204" height="38" rx="10" fill="#16243a" stroke="#4fd18b"/>
-      <text x="770" y="300" text-anchor="middle" font-size="14" fill="#4fd18b">Low tier · $</text>
+      <path d="M95,232 L95,262" fill="none" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#dl)"/>
+      <text x="112" y="255" font-size="15" class="lbl-dim">rb decide</text>
+      <rect x="60" y="268" width="860" height="84" rx="14" fill="#122236" stroke="#4fd18b" stroke-width="2"/>
+      <text x="100" y="304" font-size="21" font-weight="700" fill="#4fd18b">Small decisions</text>
+      <text x="100" y="332" font-size="16" class="lbl-dim">"Does this mail need a reply?" A yes/no, with a confidence score.</text>
+      <rect x="690" y="290" width="204" height="40" rx="10" fill="#16243a" stroke="#4fd18b"/>
+      <text x="792" y="316" text-anchor="middle" font-size="16" fill="#4fd18b">tiny model · ~free</text>
     </g>
-
-    <!-- Wisps -->
     <g class="fragment fade-in" data-fragment-index="4">
-      <path d="M95,332 L95,366" fill="none" stroke="#8a9bb0" stroke-width="2" marker-end="url(#dl)"/>
-      <text x="112" y="355" font-size="12" class="lbl-dim">or run a</text>
-      <rect x="60" y="368" width="830" height="74" rx="14" fill="#0e1726" stroke="#8a9bb0" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="110" y="400" font-size="19" font-weight="700" fill="#cdd8e6">Wisps</text>
-      <text x="110" y="424" font-size="13" class="lbl-dim">No LLM at all — just run a pre-built script of tool calls. A pure workflow executor.</text>
-      <rect x="668" y="386" width="204" height="38" rx="10" fill="#0e1726" stroke="#8a9bb0" stroke-dasharray="5 4"/>
-      <text x="770" y="410" text-anchor="middle" font-size="14" fill="#cdd8e6">no LLM · ~free</text>
+      <path d="M95,352 L95,382" fill="none" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#dl)"/>
+      <text x="112" y="375" font-size="15" class="lbl-dim">shell</text>
+      <rect x="60" y="388" width="860" height="76" rx="14" fill="#0e1726" stroke="#8a9bb0" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="100" y="421" font-size="21" font-weight="700">Saved scripts</text>
+      <text x="100" y="448" font-size="16" class="lbl-dim">A repeated job, already worked out. Calls MCP tools directly.</text>
+      <rect x="690" y="406" width="204" height="40" rx="10" fill="#0e1726" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+      <text x="792" y="432" text-anchor="middle" font-size="16">no model · no tokens</text>
     </g>
   </svg>
-  <p class="note fragment" data-fragment-index="4">Primary and subagents both reach for any tier. The savings come below: <strong>workers</strong> on the Low tier, <strong>wisps</strong> with no model at all.</p>
+  <p class="note fragment" data-fragment-index="4">The lower a job goes, the less it costs to run again.</p>
 </section>
 
-<!-- ════════════════ 14 · DREAMS ════════════════ -->
-<section data-background-gradient="radial-gradient(ellipse at 50% 40%, #15203f 0%, #0a1422 72%)">
-  <p class="kicker">Spoke 5 — self-learning</p>
-  <h2>RockBot <em>dreams</em></h2>
-  <p class="lead" style="margin:.2em 0 .9em;">A background cycle that runs offline and <strong>refactors the agent's own knowledge</strong> — no user, no goals changed.</p>
-
-  <div class="cards">
-    <div class="card cyan fragment fade-in"><div class="card-h">🧠 Consolidate memory</div>
-      <div class="card-b">Merge duplicates, decay stale facts, mine anti-patterns from corrections.</div></div>
-    <div class="card green fragment fade-in"><div class="card-h">🌱 Optimize skills</div>
-      <div class="card-b">Refine, merge, and cluster the skills it has written.</div></div>
-    <div class="card fragment fade-in" style="border-color:var(--gold)"><div class="card-h" style="color:var(--gold)">🔀 Tune LLM routing</div>
-      <div class="card-b">Learn which work belongs in which tier — Low, Balanced, or High — for the best cost/quality.</div></div>
-    <div class="card fragment fade-in"><div class="card-h">🪞 Infer preferences</div>
-      <div class="card-b">Notice patterns across conversations; learn how you like to work.</div></div>
-  </div>
-  <p class="note fragment" style="margin-top:1.1em;">Yesterday's experience makes tomorrow's agent sharper — automatically.</p>
-</section>
-
-<!-- ════════════════ 15 · LEAST PRIVILEGE ════════════════ -->
+<!-- ════════════════ 19 · LEAST PRIVILEGE ════════════════ -->
 <section>
   <p class="kicker">Governance — trust &amp; isolation</p>
   <h2>Principle of least privilege</h2>
-  <p class="lead" style="margin:.2em 0 1em;">The core philosophy, restated: <strong>nothing trusts the LLM.</strong> The core agent holds <em>no keys, no passwords.</em></p>
+  <p class="lead" style="margin:.2em 0 1em;"><strong>Nothing trusts the model.</strong> The agent holds <em>no keys at all</em> — not even the one for its own LLM.</p>
 
-  <svg viewBox="0 0 920 300" style="width:84%; max-height:44vh;">
+  <svg viewBox="0 0 960 310" style="width:86%; max-height:331px;">
     <defs><marker id="p" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker></defs>
-    <!-- core agent -->
-    <rect x="60" y="100" width="240" height="100" rx="16" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
-    <text x="180" y="140" text-anchor="middle" font-size="19" class="lbl-gold">Core agent</text>
-    <text x="180" y="168" text-anchor="middle" font-size="14" class="lbl-dim">🚫 no secrets</text>
-    <text x="180" y="190" text-anchor="middle" font-size="13" class="lbl-dim">only LLM keys</text>
+    <rect x="20" y="30" width="230" height="100" rx="16" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <text x="135" y="74" text-anchor="middle" font-size="20" class="lbl-gold">Kernel</text>
+    <text x="135" y="104" text-anchor="middle" font-size="16" class="lbl-dim">🚫 no keys</text>
+    <rect x="20" y="180" width="230" height="100" rx="16" fill="#152a16" stroke="#4fd18b" stroke-width="2"/>
+    <text x="135" y="224" text-anchor="middle" font-size="20" fill="#4fd18b">Sandbox</text>
+    <text x="135" y="254" text-anchor="middle" font-size="16" class="lbl-dim">🚫 no keys</text>
 
-    <!-- isolated services holding secrets -->
     <g class="fragment fade-in" data-fragment-index="1">
-      <line x1="300" y1="130" x2="600" y2="70" stroke="#8a9bb0" stroke-width="2" marker-end="url(#p)"/>
-      <rect x="605" y="40" width="280" height="62" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="625" y="66" font-size="16" class="lbl-cyan">🔐 MCP server</text>
-      <text x="625" y="88" font-size="12" class="lbl-dim">holds the email / API credentials</text>
+      <line x1="250" y1="80" x2="374" y2="132" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#p)"/>
+      <line x1="250" y1="230" x2="374" y2="178" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#p)"/>
+      <rect x="380" y="85" width="230" height="140" rx="16" fill="#0d1b2a" stroke="#2ec4ff" stroke-width="2.5" style="filter:drop-shadow(0 0 24px rgba(46,196,255,.25))"/>
+      <text x="495" y="140" text-anchor="middle" font-size="22" font-weight="700" class="lbl-cyan">🔐 Bridge</text>
+      <text x="495" y="170" text-anchor="middle" font-size="16" class="lbl-dim">adds the key to</text>
+      <text x="495" y="192" text-anchor="middle" font-size="16" class="lbl-dim">each call it lets out</text>
     </g>
     <g class="fragment fade-in" data-fragment-index="2">
-      <line x1="300" y1="150" x2="600" y2="150" stroke="#8a9bb0" stroke-width="2" marker-end="url(#p)"/>
-      <rect x="605" y="120" width="280" height="62" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="625" y="146" font-size="16" class="lbl-cyan">🔐 Isolated service</text>
-      <text x="625" y="168" font-size="12" class="lbl-dim">scoped, auditable, revocable</text>
-    </g>
-    <g class="fragment fade-in" data-fragment-index="3">
-      <line x1="300" y1="170" x2="600" y2="230" stroke="#8a9bb0" stroke-width="2" marker-end="url(#p)"/>
-      <rect x="605" y="200" width="280" height="62" rx="12" fill="#122236" stroke="#2ec4ff"/>
-      <text x="625" y="226" font-size="16" class="lbl-cyan">🔐 Message bus</text>
-      <text x="625" y="248" font-size="12" class="lbl-dim">no in-process LLM code</text>
+      <g stroke="#8a9bb0" stroke-width="2.5"><line x1="610" y1="125" x2="704" y2="60" marker-end="url(#p)"/><line x1="610" y1="155" x2="704" y2="155" marker-end="url(#p)"/><line x1="610" y1="185" x2="704" y2="250" marker-end="url(#p)"/></g>
+      <g fill="#122236" stroke="#24405e"><rect x="710" y="25" width="240" height="66" rx="12"/><rect x="710" y="122" width="240" height="66" rx="12"/><rect x="710" y="219" width="240" height="66" rx="12"/></g>
+      <g text-anchor="middle" font-size="17"><text x="830" y="54">Model providers</text><text x="830" y="151">MCP servers</text><text x="830" y="248">A2A agents</text></g>
+      <g text-anchor="middle" font-size="14"><text x="830" y="76" class="lbl-dim">API keys</text><text x="830" y="173" class="lbl-dim">keys, or OAuth you signed in to</text><text x="830" y="270" class="lbl-dim">API keys</text></g>
     </g>
   </svg>
   <p class="note fragment" data-fragment-index="3">A compromised prompt can't leak a secret the agent never had.</p>
 </section>
 
-<!-- ════════════════ 16 · SANDBOXED EXECUTION ════════════════ -->
+<!-- ════════════════ 20 · APPROVALS ════════════════ -->
+<section>
+  <p class="kicker">Governance — the gate</p>
+  <h2>It asks <em>before</em> it acts</h2>
+  <p class="lead" style="margin:.2em 0 .8em;">Keeping keys away doesn't stop a misused tool. So a call that changes something <strong>waits for you.</strong></p>
+
+  <svg viewBox="0 0 960 310" style="width:90%; max-height:331px;">
+    <defs><marker id="g" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a9bb0"/></marker></defs>
+    <rect x="10" y="110" width="160" height="80" rx="12" fill="#122236" stroke="#24405e"/>
+    <text x="90" y="144" text-anchor="middle" font-size="18">A tool call</text>
+    <text x="90" y="168" text-anchor="middle" font-size="14" class="lbl-dim">model or script</text>
+    <line x1="170" y1="150" x2="224" y2="150" stroke="#8a9bb0" stroke-width="2.5" marker-end="url(#g)"/>
+    <rect x="230" y="100" width="150" height="100" rx="14" fill="#0d1b2a" stroke="#f4a13c" stroke-width="2.5"/>
+    <text x="305" y="146" text-anchor="middle" font-size="20" class="lbl-gold">The gate</text>
+    <text x="305" y="172" text-anchor="middle" font-size="14" class="lbl-dim">in the bridge</text>
+
+    <g class="fragment fade-in" data-fragment-index="1">
+      <path d="M380,120 L454,58" stroke="#4fd18b" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+      <rect x="460" y="20" width="250" height="70" rx="12" fill="#152a16" stroke="#4fd18b"/>
+      <text x="585" y="50" text-anchor="middle" font-size="17" fill="#4fd18b">Only reads?</text>
+      <text x="585" y="74" text-anchor="middle" font-size="15" class="lbl-dim">or one of your rules allows it</text>
+      <line x1="710" y1="55" x2="784" y2="55" stroke="#4fd18b" stroke-width="2.5" marker-end="url(#g)"/>
+      <text x="830" y="62" text-anchor="middle" font-size="19" fill="#4fd18b">runs</text>
+    </g>
+    <g class="fragment fade-in" data-fragment-index="2">
+      <path d="M380,180 L454,236" stroke="#f4a13c" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+      <rect x="460" y="200" width="250" height="84" rx="12" fill="#122236" stroke="#f4a13c"/>
+      <text x="585" y="234" text-anchor="middle" font-size="17" class="lbl-gold">Changes something?</text>
+      <text x="585" y="260" text-anchor="middle" font-size="15" class="lbl-dim">it waits; your phone buzzes</text>
+    </g>
+    <g class="fragment fade-in" data-fragment-index="3">
+      <line x1="710" y1="242" x2="784" y2="242" stroke="#f4a13c" stroke-width="2.5" marker-end="url(#g)"/>
+      <g font-size="17"><text x="796" y="206" fill="#4fd18b">✓ approve — once</text><text x="796" y="248" class="lbl-cyan">✎ edit, then run</text><text x="796" y="290" fill="#ff6b6b">✕ reject</text></g>
+    </g>
+  </svg>
+  <p class="note fragment" data-fragment-index="4">Approve the same thing three times and RockBot <strong>proposes</strong> a rule. Only you can accept it.</p>
+</section>
+
+<!-- ════════════════ 21 · SANDBOXED EXECUTION ════════════════ -->
 <section>
   <p class="kicker">Governance — trust &amp; isolation</p>
   <h2>Untrusted code runs <em>sandboxed</em></h2>
-  <p class="lead" style="margin:.2em 0 1em;">RockBot can run Python and pull web pages — but never in-process.</p>
+  <p class="lead" style="margin:.2em 0 1em;">The model writes and runs code all day. Never inside the kernel.</p>
 
   <div class="cards">
     <div class="card green fragment fade-in" style="min-width:340px;">
-      <div class="card-h">🐍 Python execution</div>
-      <div class="card-b">Runs in an <strong style="color:var(--green)">ephemeral, low-privilege container</strong>. Spun up per run, destroyed after. No host access, no secrets, minimal blast radius.</div></div>
+      <div class="card-h">🐧 The sandbox</div>
+      <div class="card-b">Its own container: a shell, Python and a workspace of files. <strong style="color:var(--green)">No keys, no internet.</strong> Its one way out is the bridge, for the same gated calls the model can make.</div></div>
     <div class="card cyan fragment fade-in" style="min-width:340px;">
       <div class="card-h">🌐 Web search &amp; fetch</div>
-      <div class="card-b">Search the web and retrieve pages — but that content is <strong style="color:var(--cyan)">untrusted input</strong>, handled with the same suspicion as the LLM's output.</div></div>
+      <div class="card-b">A separate MCP server that browses anonymously, public sites only. What comes back is <strong style="color:var(--cyan)">untrusted input</strong>, like anything the LLM says.</div></div>
+    <div class="card fragment fade-in" style="min-width:340px;">
+      <div class="card-h">🧱 Out of reach</div>
+      <div class="card-b">Budgets, approval rules, the server list and the base prompt aren't in the workspace, so the model <strong>can't edit its own limits.</strong></div></div>
   </div>
 
   <p class="lead fragment" style="margin-top:1.3em;">Same pattern everywhere: <strong>assume the LLM (and the web) can be wrong or hostile</strong> — and contain it.</p>
 </section>
 
-<!-- ════════════════ 17 · RECAP ════════════════ -->
+<!-- ════════════════ 22 · RECAP ════════════════ -->
 <section data-background-gradient="radial-gradient(ellipse at 50% 30%, #16304d 0%, #0a1422 72%)">
   <p class="kicker">The working model</p>
   <div class="equation" style="margin:.3em 0 1em;">
@@ -681,24 +807,20 @@
     <span class="term directive">Directives</span>
   </div>
 
-  <p class="lead">Get the core right, and it extends:</p>
-  <div style="margin-top:.6em;">
-    <span class="pill cyan">memory</span>
-    <span class="pill cyan">skills</span>
-    <span class="pill cyan">LLM routing</span>
-    <span class="pill" style="color:var(--green);border-color:var(--green)">self-learning</span>
-    <span class="pill gold">scheduled tasks</span>
-    <span class="pill gold">dreams</span>
-    <span class="pill">MCP</span>
-    <span class="pill">A2A</span>
-    <span class="pill">least privilege</span>
+  <div class="cards" style="max-width:1000px; margin:0 auto;">
+    <div class="card"><div class="card-h">Keep in the harness</div>
+      <div class="card-b">credentials · approvals · sandbox · budgets · events · schedules</div></div>
+    <div class="card green"><div class="card-h">Leave to the model</div>
+      <div class="card-b">memory · skills · scripts · finding tools · delegating</div></div>
+    <div class="card cyan"><div class="card-h">Connect with open protocols</div>
+      <div class="card-b">MCP for tools · A2A for agents · AG-UI for people</div></div>
   </div>
 
-  <p class="lead fragment" style="margin-top:1.6em;">From abstract "agent" talk to a working model for how agentic<br>systems are <strong>designed, governed, and extended.</strong></p>
+  <p class="lead fragment" style="margin-top:1.3em;">As models improve, the harness can shrink.<br><strong>The safety boundary can't.</strong></p>
 
-  <p class="note fragment" style="margin-top:1.6em;">
-    <img src="assets/rockbot.png" style="width:34px; vertical-align:middle; border:none; box-shadow:none; background:none; margin-right:8px;">
-    rockbot.dev &nbsp;·&nbsp; github.com/MarimerLLC/rockbot &nbsp;·&nbsp; blog.lhotka.net
+  <p class="note fragment" style="margin-top:1.3em;">
+    <img src="assets/rockbot.png" alt="" style="width:34px; vertical-align:middle; border:none; box-shadow:none; background:none; margin:0 8px 0 0;">
+    <a href="https://rockbot.dev">rockbot.dev</a> &nbsp;·&nbsp; <a href="https://github.com/MarimerLLC/rockbot">github.com/MarimerLLC/rockbot</a> &nbsp;·&nbsp; <a href="https://blog.lhotka.net">blog.lhotka.net</a>
   </p>
 </section>
 
